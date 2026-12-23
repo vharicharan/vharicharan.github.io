@@ -1,0 +1,994 @@
+{
+ "ca_isign-tamil": {
+  "instances": [
+   [
+    "c1",
+    0
+   ]
+  ]
+ },
+ "va-tamil": {
+  "instances": [
+   [
+    "c1",
+    1
+   ],
+   [
+    "c3",
+    10
+   ],
+   [
+    "fb",
+    2
+   ]
+  ]
+ },
+ "aasign-tamil": {
+  "instances": [
+   [
+    "c1",
+    2
+   ],
+   [
+    "c1",
+    13
+   ],
+   [
+    "c2",
+    11
+   ],
+   [
+    "c2",
+    21
+   ],
+   [
+    "c2",
+    24
+   ],
+   [
+    "c3",
+    3
+   ],
+   [
+    "c3",
+    9
+   ],
+   [
+    "c3",
+    15
+   ],
+   [
+    "c3",
+    17
+   ],
+   [
+    "c4",
+    1
+   ],
+   [
+    "c4",
+    12
+   ],
+   [
+    "st",
+    6
+   ],
+   [
+    "st",
+    14
+   ]
+  ]
+ },
+ "ja_isign-tamil": {
+  "instances": [
+   [
+    "c1",
+    3
+   ]
+  ]
+ },
+ "ka-tamil": {
+  "instances": [
+   [
+    "c1",
+    5
+   ],
+   [
+    "c3",
+    4
+   ],
+   [
+    "c4",
+    3
+   ],
+   [
+    "st",
+    0
+   ],
+   [
+    "st",
+    12
+   ],
+   [
+    "st",
+    27
+   ],
+   [
+    "st",
+    31
+   ]
+  ]
+ },
+ "eesign-tamil": {
+  "instances": [
+   [
+    "c1",
+    6
+   ],
+   [
+    "c3",
+    1
+   ],
+   [
+    "c4",
+    2
+   ],
+   [
+    "c4",
+    8
+   ],
+   [
+    "st",
+    26
+   ]
+  ]
+ },
+ "nna-tamil": {
+  "instances": [
+   [
+    "c1",
+    7
+   ]
+  ]
+ },
+ "ca-tamil": {
+  "instances": [
+   [
+    "c1",
+    8
+   ],
+   [
+    "c1",
+    12
+   ],
+   [
+    "c3",
+    2
+   ],
+   [
+    "fb",
+    0
+   ],
+   [
+    "st",
+    29
+   ],
+   [
+    "ch",
+    1
+   ]
+  ]
+ },
+ "nnna_pulli-tamil": {
+  "instances": [
+   [
+    "c1",
+    9
+   ],
+   [
+    "c3",
+    5
+   ],
+   [
+    "c3",
+    19
+   ],
+   [
+    "st",
+    16
+   ],
+   [
+    "st",
+    23
+   ],
+   [
+    "ch",
+    2
+   ]
+  ]
+ },
+ "comma": {
+  "instances": [
+   [
+    "c1",
+    10
+   ],
+   [
+    "c1",
+    18
+   ],
+   [
+    "c2",
+    12
+   ],
+   [
+    "c2",
+    25
+   ],
+   [
+    "c3",
+    6
+   ],
+   [
+    "c3",
+    20
+   ],
+   [
+    "c4",
+    5
+   ]
+  ]
+ },
+ "va_isign-tamil": {
+  "instances": [
+   [
+    "c1",
+    14
+   ],
+   [
+    "c2",
+    3
+   ]
+  ]
+ },
+ "ta_pulli-tamil": {
+  "instances": [
+   [
+    "c1",
+    15
+   ]
+  ]
+ },
+ "ta_isign-tamil": {
+  "instances": [
+   [
+    "c1",
+    16
+   ]
+  ]
+ },
+ "ra_isign-tamil": {
+  "instances": [
+   [
+    "c1",
+    17
+   ]
+  ]
+ },
+ "e-tamil": {
+  "instances": [
+   [
+    "c2",
+    0
+   ],
+   [
+    "c2",
+    16
+   ]
+  ]
+ },
+ "sa_pulli-tamil": {
+  "instances": [
+   [
+    "c2",
+    1
+   ],
+   [
+    "c2",
+    17
+   ],
+   [
+    "fb",
+    8
+   ]
+  ]
+ },
+ "period": {
+  "instances": [
+   [
+    "c2",
+    2
+   ],
+   [
+    "c2",
+    4
+   ],
+   [
+    "c2",
+    15
+   ],
+   [
+    "c2",
+    18
+   ],
+   [
+    "st",
+    7
+   ],
+   [
+    "st",
+    9
+   ],
+   [
+    "st",
+    17
+   ],
+   [
+    "st",
+    28
+   ]
+  ]
+ },
+ "ca_usign-tamil": {
+  "instances": [
+   [
+    "c2",
+    6
+   ]
+  ]
+ },
+ "pa_pulli-tamil": {
+  "instances": [
+   [
+    "c2",
+    7
+   ]
+  ]
+ },
+ "aisign-tamil": {
+  "instances": [
+   [
+    "c2",
+    8
+   ],
+   [
+    "st",
+    1
+   ],
+   [
+    "st",
+    19
+   ]
+  ]
+ },
+ "pa-tamil": {
+  "instances": [
+   [
+    "c2",
+    9
+   ],
+   [
+    "c2",
+    20
+   ]
+  ]
+ },
+ "ya-tamil": {
+  "instances": [
+   [
+    "c2",
+    10
+   ],
+   [
+    "c2",
+    23
+   ]
+  ]
+ },
+ "tta_isign-tamil": {
+  "instances": [
+   [
+    "c2",
+    14
+   ]
+  ]
+ },
+ "la_aisign-tamil.old": {
+  "instances": [
+   [
+    "c2",
+    22
+   ]
+  ]
+ },
+ "a-tamil": {
+  "instances": [
+   [
+    "c3",
+    0
+   ]
+  ]
+ },
+ "ja-tamil": {
+  "instances": [
+   [
+    "c3",
+    8
+   ],
+   [
+    "st",
+    15
+   ]
+  ]
+ },
+ "ra_pulli-tamil": {
+  "instances": [
+   [
+    "c3",
+    11
+   ],
+   [
+    "st",
+    32
+   ]
+  ]
+ },
+ "ca_iisign-tamil": {
+  "instances": [
+   [
+    "c3",
+    13
+   ]
+  ]
+ },
+ "ta-tamil": {
+  "instances": [
+   [
+    "c3",
+    14
+   ],
+   [
+    "st",
+    2
+   ]
+  ]
+ },
+ "ra-tamil": {
+  "instances": [
+   [
+    "c3",
+    16
+   ],
+   [
+    "c4",
+    10
+   ],
+   [
+    "fb",
+    1
+   ],
+   [
+    "st",
+    5
+   ],
+   [
+    "st",
+    10
+   ],
+   [
+    "st",
+    13
+   ],
+   [
+    "st",
+    21
+   ]
+  ]
+ },
+ "ma-tamil": {
+  "instances": [
+   [
+    "c3",
+    18
+   ],
+   [
+    "c4",
+    7
+   ],
+   [
+    "c4",
+    11
+   ]
+  ]
+ },
+ "na-tamil": {
+  "instances": [
+   [
+    "c4",
+    0
+   ]
+  ]
+ },
+ "ssa_pulli-tamil": {
+  "instances": [
+   [
+    "c4",
+    4
+   ]
+  ]
+ },
+ "nnna_aasign-tamil.old": {
+  "instances": [
+   [
+    "c4",
+    9
+   ]
+  ]
+ },
+ "ka-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    0
+   ],
+   [
+    "s5",
+    8
+   ],
+   [
+    "s6",
+    4
+   ]
+  ]
+ },
+ "aisign-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    1
+   ],
+   [
+    "s6",
+    1
+   ],
+   [
+    "s6",
+    5
+   ],
+   [
+    "s6",
+    14
+   ]
+  ]
+ },
+ "ta-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    2
+   ],
+   [
+    "s5",
+    11
+   ],
+   [
+    "s6",
+    6
+   ]
+  ]
+ },
+ "colon.small": {
+  "instances": [
+   [
+    "s5",
+    3
+   ],
+   [
+    "s6",
+    12
+   ],
+   [
+    "s6",
+    19
+   ]
+  ]
+ },
+ "esign-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    5
+   ]
+  ]
+ },
+ "ja-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    6
+   ]
+  ]
+ },
+ "ya-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    7
+   ]
+  ]
+ },
+ "aasign-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    9
+   ]
+  ]
+ },
+ "na_pulli-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    10
+   ]
+  ]
+ },
+ "nnna_pulli-tamil.small": {
+  "instances": [
+   [
+    "s5",
+    12
+   ],
+   [
+    "s6",
+    18
+   ]
+  ]
+ },
+ "ta_isign-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    0
+   ]
+  ]
+ },
+ "ra-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    2
+   ],
+   [
+    "s6",
+    16
+   ]
+  ]
+ },
+ "ka_pulli-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    3
+   ]
+  ]
+ },
+ "comma.small": {
+  "instances": [
+   [
+    "s6",
+    7
+   ]
+  ]
+ },
+ "va-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    8
+   ]
+  ]
+ },
+ "ca-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    9
+   ]
+  ]
+ },
+ "nnna-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    10
+   ]
+  ]
+ },
+ "ma_pulli-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    11
+   ]
+  ]
+ },
+ "tta-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    15
+   ]
+  ]
+ },
+ "ka_ssa-tamil.small": {
+  "instances": [
+   [
+    "s6",
+    17
+   ]
+  ]
+ },
+ "shri-tamil.bold": {
+  "instances": [
+   [
+    "b7",
+    0
+   ]
+  ]
+ },
+ "ta-tamil.bold": {
+  "instances": [
+   [
+    "b7",
+    1
+   ]
+  ]
+ },
+ "ra_pulli-tamil.bold": {
+  "instances": [
+   [
+    "b7",
+    2
+   ]
+  ]
+ },
+ "ca-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    0
+   ],
+   [
+    "p1",
+    7
+   ],
+   [
+    "fa",
+    0
+   ]
+  ]
+ },
+ "ra-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    1
+   ],
+   [
+    "fa",
+    1
+   ]
+  ]
+ },
+ "va-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    2
+   ],
+   [
+    "fa",
+    2
+   ]
+  ]
+ },
+ "nna_aasign-tamil.old.pictures": {
+  "instances": [
+   [
+    "p1",
+    3
+   ],
+   [
+    "fa",
+    3
+   ]
+  ]
+ },
+ "pa_isign-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    5
+   ],
+   [
+    "fa",
+    5
+   ]
+  ]
+ },
+ "ka_pulli-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    6
+   ]
+  ]
+ },
+ "ra_pulli-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    8
+   ]
+  ]
+ },
+ "sa_pulli-tamil.pictures": {
+  "instances": [
+   [
+    "p1",
+    9
+   ],
+   [
+    "fa",
+    8
+   ]
+  ]
+ },
+ "la_isign-tamil.pictures": {
+  "instances": [
+   [
+    "fa",
+    6
+   ]
+  ]
+ },
+ "ma_pulli-tamil.pictures": {
+  "instances": [
+   [
+    "fa",
+    7
+   ]
+  ]
+ },
+ "nna_aasign-tamil.old": {
+  "instances": [
+   [
+    "fb",
+    3
+   ]
+  ]
+ },
+ "pa_isign-tamil": {
+  "instances": [
+   [
+    "fb",
+    5
+   ]
+  ]
+ },
+ "la_isign-tamil": {
+  "instances": [
+   [
+    "fb",
+    6
+   ]
+  ]
+ },
+ "ma_pulli-tamil": {
+  "instances": [
+   [
+    "fb",
+    7
+   ]
+  ]
+ },
+ "colon": {
+  "instances": [
+   [
+    "st",
+    3
+   ],
+   [
+    "st",
+    24
+   ]
+  ]
+ },
+ "ka_isign-tamil": {
+  "instances": [
+   [
+    "st",
+    8
+   ]
+  ]
+ },
+ "nga_pulli-tamil": {
+  "instances": [
+   [
+    "st",
+    11
+   ],
+   [
+    "st",
+    30
+   ]
+  ]
+ },
+ "tta-tamil": {
+  "instances": [
+   [
+    "st",
+    20
+   ]
+  ]
+ },
+ "ka_ssa-tamil": {
+  "instances": [
+   [
+    "st",
+    22
+   ]
+  ]
+ },
+ "esign-tamil": {
+  "instances": [
+   [
+    "ch",
+    0
+   ]
+  ]
+ },
+ "nnna_aisign-tamil.old": {
+  "instances": [
+   [
+    "ch",
+    3
+   ]
+  ]
+ },
+ "hyphen": {
+  "instances": [
+   [
+    "ch",
+    4
+   ]
+  ]
+ },
+ "one": {
+  "instances": [
+   [
+    "ch",
+    5
+   ]
+  ]
+ },
+ "eight": {
+  "instances": [
+   [
+    "ch",
+    6
+   ]
+  ]
+ }
+}

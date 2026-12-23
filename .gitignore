@@ -1,3 +1,21 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# generated proofs, overlays, scores and scratch output
+work/compare/
+work/reproduction/
+work/*/compare_*/
+work/*/proofs/
+work/*/overlays/
+work/*/crops/
+work/*/tmp/
+work/*/nodes_view/
+work/*/*.png
+work/*/*.pkl
+work/*/*.txt
+work/*/*.sh
+work/text/REPORT_phase1.md
+work/infra_test/*.ttf
+work/infra_test/*.ufo/
+work/infra_test/style.fea

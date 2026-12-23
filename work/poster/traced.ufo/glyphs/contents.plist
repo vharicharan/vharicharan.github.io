@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>.notdef</key>
+    <string>_notdef.glif</string>
+    <key>a-tamil</key>
+    <string>a-tamil.glif</string>
+    <key>aasign-tamil</key>
+    <string>aasign-tamil.glif</string>
+    <key>ka-tamil</key>
+    <string>ka-tamil.glif</string>
+    <key>ka_pulli-tamil</key>
+    <string>ka_pulli-tamil.glif</string>
+    <key>llla-tamil</key>
+    <string>llla-tamil.glif</string>
+    <key>llla_usign-tamil</key>
+    <string>llla_usign-tamil.glif</string>
+    <key>nnna-tamil</key>
+    <string>nnna-tamil.glif</string>
+    <key>nnna_pulli-tamil</key>
+    <string>nnna_pulli-tamil.glif</string>
+    <key>question</key>
+    <string>question.glif</string>
+    <key>ra-tamil</key>
+    <string>ra-tamil.glif</string>
+    <key>ra_usign-tamil</key>
+    <string>ra_usign-tamil.glif</string>
+    <key>space</key>
+    <string>space.glif</string>
+    <key>ta-tamil</key>
+    <string>ta-tamil.glif</string>
+    <key>ya-tamil</key>
+    <string>ya-tamil.glif</string>
+  </dict>
+</plist>
