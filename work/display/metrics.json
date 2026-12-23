@@ -1,0 +1,229 @@
+[
+ {
+  "font": "work/display/test-default.ttf",
+  "text": "இது சத்தியம்",
+  "image": "sources/img/01_title_idhu_sathiyam.png",
+  "box": [
+   6,
+   4,
+   943,
+   189
+  ],
+  "features": {},
+  "glyphs": [
+   "i-tamil",
+   "ta_usign-tamil",
+   "space",
+   "ca-tamil",
+   "ta_pulli-tamil",
+   "ta_isign-tamil",
+   "ya-tamil",
+   "ma_pulli-tamil"
+  ],
+  "missing_characters": [],
+  "iou": 0.9629,
+  "boundary_mean_px": 0.283,
+  "boundary_p95_px": 0.75,
+  "boundary_max_px": 4.07,
+  "boundary_p95_source_to_font_px": 0.707,
+  "boundary_p95_font_to_source_px": 0.901,
+  "pass": true,
+  "transform": {
+   "scale_px_per_unit": 0.147992,
+   "pa_height_px": 88.8,
+   "origin_x": 7.128,
+   "origin_y": 149.982,
+   "angle_deg_clockwise": 0.0
+  },
+  "colours_rgb": {
+   "background": [
+    58,
+    52,
+    41
+   ],
+   "ink": [
+    153,
+    128,
+    98
+   ]
+  },
+  "components": {
+   "source": 9,
+   "font": 9,
+   "source_specks_ignored": 0,
+   "source_unmatched": [],
+   "font_unmatched": []
+  },
+  "holes": {
+   "source": 16,
+   "font": 16,
+   "source_unmatched_at": [],
+   "font_unmatched_at": []
+  },
+  "id": "01"
+ },
+ {
+  "font": "work/display/test-default.ttf",
+  "text": "யாருக்காக அழுதான்?",
+  "image": "sources/img/05_full_ad.jpg",
+  "box": [
+   175,
+   263,
+   652,
+   333
+  ],
+  "features": {},
+  "glyphs": [
+   "ya-tamil",
+   "aasign-tamil",
+   "ra_usign-tamil",
+   "ka_pulli-tamil",
+   "ka-tamil",
+   "aasign-tamil",
+   "ka-tamil",
+   "space",
+   "a-tamil",
+   "llla_usign-tamil",
+   "ta-tamil",
+   "aasign-tamil",
+   "nnna_pulli-tamil",
+   "question"
+  ],
+  "missing_characters": [],
+  "iou": 0.888,
+  "boundary_mean_px": 0.286,
+  "boundary_p95_px": 1.031,
+  "boundary_max_px": 10.431,
+  "boundary_p95_source_to_font_px": 1.0,
+  "boundary_p95_font_to_source_px": 1.061,
+  "pass": false,
+  "transform": {
+   "scale_px_per_unit": 0.049664,
+   "pa_height_px": 29.8,
+   "origin_x": 174.244,
+   "origin_y": 313.021,
+   "angle_deg_clockwise": -0.002
+  },
+  "colours_rgb": {
+   "background": [
+    72,
+    65,
+    52
+   ],
+   "ink": [
+    192,
+    163,
+    126
+   ]
+  },
+  "components": {
+   "source": 18,
+   "font": 17,
+   "source_specks_ignored": 0,
+   "source_unmatched": [
+    {
+     "bbox": [
+      288.0,
+      263.0,
+      292.2,
+      263.8
+     ],
+     "area_px": 2.9,
+     "overlap": 0.0,
+     "min_distance_px": 7.35,
+     "touches_crop_edge": true
+    }
+   ],
+   "font_unmatched": []
+  },
+  "holes": {
+   "source": 23,
+   "font": 23,
+   "source_unmatched_at": [],
+   "font_unmatched_at": []
+  },
+  "id": "05-yaar"
+ },
+ {
+  "font": "work/display/test-altya.ttf",
+  "text": "யாருக்காக அழுதான்?",
+  "image": "sources/img/05_full_ad.jpg",
+  "box": [
+   175,
+   263,
+   652,
+   333
+  ],
+  "features": {},
+  "glyphs": [
+   "ya-tamil",
+   "aasign-tamil",
+   "ra_usign-tamil",
+   "ka_pulli-tamil",
+   "ka-tamil",
+   "aasign-tamil",
+   "ka-tamil",
+   "space",
+   "a-tamil",
+   "llla_usign-tamil",
+   "ta-tamil",
+   "aasign-tamil",
+   "nnna_pulli-tamil",
+   "question"
+  ],
+  "missing_characters": [],
+  "iou": 0.9261,
+  "boundary_mean_px": 0.201,
+  "boundary_p95_px": 0.559,
+  "boundary_max_px": 10.431,
+  "boundary_p95_source_to_font_px": 0.559,
+  "boundary_p95_font_to_source_px": 0.559,
+  "pass": false,
+  "transform": {
+   "scale_px_per_unit": 0.049669,
+   "pa_height_px": 29.8,
+   "origin_x": 175.594,
+   "origin_y": 313.05,
+   "angle_deg_clockwise": -0.007
+  },
+  "colours_rgb": {
+   "background": [
+    72,
+    65,
+    52
+   ],
+   "ink": [
+    192,
+    163,
+    126
+   ]
+  },
+  "components": {
+   "source": 18,
+   "font": 17,
+   "source_specks_ignored": 0,
+   "source_unmatched": [
+    {
+     "bbox": [
+      288.0,
+      263.0,
+      292.2,
+      263.8
+     ],
+     "area_px": 2.9,
+     "overlap": 0.0,
+     "min_distance_px": 7.35,
+     "touches_crop_edge": true
+    }
+   ],
+   "font_unmatched": []
+  },
+  "holes": {
+   "source": 23,
+   "font": 23,
+   "source_unmatched_at": [],
+   "font_unmatched_at": []
+  },
+  "id": "05-yaar+altya"
+ }
+]

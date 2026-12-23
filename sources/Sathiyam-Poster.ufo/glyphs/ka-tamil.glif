@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ka-tamil" format="2">
+  <advance width="712"/>
+  <unicode hex="0B95"/>
+  <outline>
+    <contour>
+      <point x="180" y="404" type="line"/>
+      <point x="115" y="406"/>
+      <point x="25" y="251"/>
+      <point x="25" y="212" type="curve" smooth="yes"/>
+      <point x="25" y="134"/>
+      <point x="177" y="-3"/>
+      <point x="249" y="-3" type="curve" smooth="yes"/>
+      <point x="300" y="-3"/>
+      <point x="355" y="41"/>
+      <point x="385" y="75" type="curve"/>
+      <point x="394" y="63"/>
+      <point x="483" y="4"/>
+      <point x="499" y="4" type="curve" smooth="yes"/>
+      <point x="553" y="4"/>
+      <point x="700" y="180"/>
+      <point x="700" y="234" type="curve" smooth="yes"/>
+      <point x="700" y="269"/>
+      <point x="601" y="370"/>
+      <point x="577" y="399" type="curve"/>
+      <point x="443" y="389" type="line"/>
+      <point x="463" y="520" type="line"/>
+      <point x="618" y="491" type="line"/>
+      <point x="633" y="654" type="line"/>
+      <point x="591" y="613"/>
+      <point x="411" y="597"/>
+      <point x="284" y="597" type="curve" smooth="yes"/>
+      <point x="222" y="597"/>
+      <point x="172" y="601"/>
+      <point x="158" y="607" type="curve"/>
+    </contour>
+    <contour>
+      <point x="351" y="393" type="line"/>
+      <point x="250" y="396" type="line"/>
+      <point x="262" y="502" type="line"/>
+      <point x="347" y="511" type="line"/>
+    </contour>
+    <contour>
+      <point x="350" y="312" type="curve"/>
+      <point x="353" y="286"/>
+      <point x="354" y="267"/>
+      <point x="354" y="221" type="curve" smooth="yes"/>
+      <point x="354" y="170"/>
+      <point x="282" y="105"/>
+      <point x="235" y="105" type="curve" smooth="yes"/>
+      <point x="202" y="105"/>
+      <point x="123" y="162"/>
+      <point x="123" y="208" type="curve" smooth="yes"/>
+      <point x="123" y="243"/>
+      <point x="149" y="265"/>
+      <point x="156" y="293" type="curve"/>
+      <point x="259" y="314"/>
+      <point x="246" y="307"/>
+    </contour>
+    <contour>
+      <point x="451" y="116" type="curve"/>
+      <point x="448" y="316" type="line"/>
+      <point x="453" y="319"/>
+      <point x="460" y="320"/>
+      <point x="468" y="320" type="curve" smooth="yes"/>
+      <point x="512" y="320"/>
+      <point x="576" y="282"/>
+      <point x="576" y="229" type="curve" smooth="yes"/>
+      <point x="576" y="161"/>
+      <point x="487" y="113"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>traced, img05 line 2</string>
+    </dict>
+  </lib>
+</glyph>

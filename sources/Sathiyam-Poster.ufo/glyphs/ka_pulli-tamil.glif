@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ka_pulli-tamil" format="2">
+  <advance width="726"/>
+  <outline>
+    <contour>
+      <point x="382" y="64" type="curve"/>
+      <point x="395" y="47"/>
+      <point x="455" y="0"/>
+      <point x="482" y="0" type="curve" smooth="yes"/>
+      <point x="557" y="0"/>
+      <point x="688" y="168"/>
+      <point x="688" y="217" type="curve" smooth="yes"/>
+      <point x="688" y="297"/>
+      <point x="592" y="305"/>
+      <point x="570" y="393" type="curve"/>
+      <point x="458" y="398" type="line"/>
+      <point x="490" y="505" type="line"/>
+      <point x="526" y="516"/>
+      <point x="610" y="460"/>
+      <point x="620" y="455" type="curve"/>
+      <point x="617" y="475"/>
+      <point x="616" y="492"/>
+      <point x="616" y="509" type="curve" smooth="yes"/>
+      <point x="616" y="546"/>
+      <point x="621" y="578"/>
+      <point x="621" y="619" type="curve" smooth="yes"/>
+      <point x="621" y="635"/>
+      <point x="620" y="652"/>
+      <point x="618" y="672" type="curve"/>
+      <point x="572" y="615"/>
+      <point x="455" y="601"/>
+      <point x="347" y="601" type="curve" smooth="yes"/>
+      <point x="279" y="601"/>
+      <point x="215" y="607"/>
+      <point x="175" y="610" type="curve"/>
+      <point x="170" y="599"/>
+      <point x="205" y="527"/>
+      <point x="205" y="519" type="curve" smooth="yes"/>
+      <point x="205" y="486"/>
+      <point x="196" y="413"/>
+      <point x="187" y="386" type="curve"/>
+      <point x="80" y="401"/>
+      <point x="26" y="284"/>
+      <point x="26" y="184" type="curve" smooth="yes"/>
+      <point x="26" y="100"/>
+      <point x="180" y="4"/>
+      <point x="263" y="4" type="curve" smooth="yes"/>
+      <point x="316" y="4"/>
+      <point x="350" y="27"/>
+    </contour>
+    <contour>
+      <point x="377" y="385" type="line"/>
+      <point x="276" y="387" type="line"/>
+      <point x="287" y="507" type="line"/>
+      <point x="373" y="505" type="line"/>
+    </contour>
+    <contour>
+      <point x="361" y="177" type="line"/>
+      <point x="329" y="162"/>
+      <point x="254" y="100"/>
+      <point x="222" y="100" type="curve" smooth="yes"/>
+      <point x="192" y="100"/>
+      <point x="98" y="177"/>
+      <point x="98" y="199" type="curve"/>
+      <point x="157" y="281" type="line"/>
+      <point x="227" y="281"/>
+      <point x="248" y="287"/>
+      <point x="286" y="287" type="curve" smooth="yes"/>
+      <point x="306" y="287"/>
+      <point x="331" y="285"/>
+      <point x="370" y="280" type="curve"/>
+    </contour>
+    <contour>
+      <point x="454" y="90" type="curve"/>
+      <point x="459" y="300" type="line"/>
+      <point x="469" y="299"/>
+      <point x="570" y="268"/>
+      <point x="570" y="221" type="curve" smooth="yes"/>
+      <point x="570" y="175"/>
+      <point x="463" y="98"/>
+    </contour>
+    <contour>
+      <point x="392" y="918" type="curve" smooth="yes"/>
+      <point x="344" y="918"/>
+      <point x="276" y="849"/>
+      <point x="276" y="801" type="curve" smooth="yes"/>
+      <point x="276" y="723"/>
+      <point x="323" y="652"/>
+      <point x="412" y="652" type="curve" smooth="yes"/>
+      <point x="482" y="652"/>
+      <point x="554" y="725"/>
+      <point x="554" y="786" type="curve" smooth="yes"/>
+      <point x="554" y="867"/>
+      <point x="466" y="918"/>
+    </contour>
+    <contour>
+      <point x="385" y="873" type="curve" smooth="yes"/>
+      <point x="430" y="873"/>
+      <point x="501" y="847"/>
+      <point x="501" y="801" type="curve" smooth="yes"/>
+      <point x="501" y="743"/>
+      <point x="466" y="717"/>
+      <point x="422" y="717" type="curve" smooth="yes"/>
+      <point x="378" y="717"/>
+      <point x="326" y="740"/>
+      <point x="326" y="789" type="curve" smooth="yes"/>
+      <point x="326" y="833"/>
+      <point x="340" y="873"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>traced, img05 line 2</string>
+    </dict>
+  </lib>
+</glyph>

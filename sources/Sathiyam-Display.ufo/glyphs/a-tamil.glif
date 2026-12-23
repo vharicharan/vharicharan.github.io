@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="a-tamil" format="2">
+  <advance width="909"/>
+  <unicode hex="0B85"/>
+  <outline>
+    <contour>
+      <point x="646" y="606" type="curve"/>
+      <point x="676" y="523"/>
+      <point x="692" y="390"/>
+      <point x="692" y="262" type="curve" smooth="yes"/>
+      <point x="692" y="156"/>
+      <point x="681" y="52"/>
+      <point x="657" y="-16" type="curve"/>
+      <point x="692" y="-5"/>
+      <point x="708" y="1"/>
+      <point x="746" y="1" type="curve" smooth="yes"/>
+      <point x="796" y="1"/>
+      <point x="806" y="-4"/>
+      <point x="851" y="-22" type="curve"/>
+      <point x="835" y="50"/>
+      <point x="826" y="138"/>
+      <point x="826" y="228" type="curve" smooth="yes"/>
+      <point x="826" y="369"/>
+      <point x="848" y="516"/>
+      <point x="901" y="622" type="curve"/>
+      <point x="837" y="609"/>
+      <point x="787" y="598"/>
+      <point x="731" y="598" type="curve" smooth="yes"/>
+      <point x="705" y="598"/>
+      <point x="677" y="601"/>
+    </contour>
+    <contour>
+      <point x="193" y="317" type="curve"/>
+      <point x="107" y="297"/>
+      <point x="26" y="248"/>
+      <point x="26" y="148" type="curve" smooth="yes"/>
+      <point x="26" y="62"/>
+      <point x="87" y="3"/>
+      <point x="168" y="-18" type="curve" smooth="yes"/>
+      <point x="207" y="-28"/>
+      <point x="244" y="-28"/>
+      <point x="285" y="-28" type="curve" smooth="yes"/>
+      <point x="325" y="-28"/>
+      <point x="370" y="-19"/>
+      <point x="403" y="-19" type="curve" smooth="yes"/>
+      <point x="470" y="-19"/>
+      <point x="562" y="45"/>
+      <point x="602" y="98" type="curve" smooth="yes"/>
+      <point x="647" y="159"/>
+      <point x="672" y="243"/>
+      <point x="672" y="319" type="curve" smooth="yes"/>
+      <point x="672" y="497"/>
+      <point x="542" y="645"/>
+      <point x="361" y="645" type="curve" smooth="yes"/>
+      <point x="268" y="645"/>
+      <point x="144" y="588"/>
+      <point x="144" y="478" type="curve" smooth="yes"/>
+      <point x="144" y="445"/>
+      <point x="158" y="430"/>
+      <point x="158" y="395" type="curve" smooth="yes"/>
+      <point x="158" y="366"/>
+      <point x="178" y="338"/>
+    </contour>
+    <contour>
+      <point x="374" y="552" type="curve"/>
+      <point x="518" y="538"/>
+      <point x="564" y="441"/>
+      <point x="557" y="307" type="curve"/>
+      <point x="421" y="308" type="line"/>
+      <point x="447" y="342"/>
+      <point x="460" y="358"/>
+      <point x="460" y="403" type="curve" smooth="yes"/>
+      <point x="460" y="471"/>
+      <point x="425" y="513"/>
+    </contour>
+    <contour>
+      <point x="543" y="236" type="curve"/>
+      <point x="508" y="145"/>
+      <point x="442" y="85"/>
+      <point x="339" y="85" type="curve" smooth="yes"/>
+      <point x="319" y="85"/>
+      <point x="293" y="79"/>
+      <point x="271" y="79" type="curve" smooth="yes"/>
+      <point x="248" y="79"/>
+      <point x="225" y="81"/>
+      <point x="203" y="81" type="curve" smooth="yes"/>
+      <point x="161" y="81"/>
+      <point x="108" y="117"/>
+      <point x="108" y="163" type="curve" smooth="yes"/>
+      <point x="108" y="268"/>
+      <point x="238" y="251"/>
+      <point x="302" y="251" type="curve" smooth="yes"/>
+      <point x="374" y="251"/>
+      <point x="466" y="239"/>
+    </contour>
+    <contour>
+      <point x="291" y="336" type="curve"/>
+      <point x="302" y="345" type="line"/>
+      <point x="287" y="373"/>
+      <point x="240" y="447"/>
+      <point x="240" y="473" type="curve" smooth="yes"/>
+      <point x="240" y="516"/>
+      <point x="292" y="533"/>
+      <point x="324" y="544" type="curve"/>
+      <point x="308" y="511" type="line"/>
+      <point x="344" y="482"/>
+      <point x="384" y="444"/>
+      <point x="384" y="394" type="curve" smooth="yes"/>
+      <point x="384" y="337"/>
+      <point x="333" y="332"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>drawn: spiral of i, bowl of ca, stem of ya</string>
+    </dict>
+  </lib>
+</glyph>

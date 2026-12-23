@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pa_pulli-tamil" format="2">
+  <advance width="615"/>
+  <outline>
+    <contour>
+      <point x="59" y="601" type="line"/>
+      <point x="59" y="0" type="line"/>
+      <point x="556" y="19" type="line"/>
+      <point x="556" y="589" type="line"/>
+      <point x="465" y="589" type="line"/>
+      <point x="465" y="107" type="line"/>
+      <point x="151" y="95" type="line"/>
+      <point x="151" y="601" type="line"/>
+    </contour>
+    <contour>
+      <point x="203" y="656" type="line"/>
+      <point x="461" y="656" type="line"/>
+      <point x="461" y="821" type="line"/>
+      <point x="203" y="821" type="line"/>
+    </contour>
+  </outline>
+</glyph>

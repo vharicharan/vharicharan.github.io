@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="esign-tamil" format="2">
+  <advance width="650"/>
+  <unicode hex="0BC6"/>
+  <outline>
+    <contour>
+      <point x="227" y="-15" type="curve" smooth="yes"/>
+      <point x="309" y="-15"/>
+      <point x="403" y="127"/>
+      <point x="403" y="205" type="curve" smooth="yes"/>
+      <point x="403" y="284"/>
+      <point x="347" y="332"/>
+      <point x="278" y="358" type="curve" smooth="yes"/>
+      <point x="266" y="362"/>
+      <point x="240" y="371"/>
+      <point x="227" y="371" type="curve" smooth="yes"/>
+      <point x="206" y="371"/>
+      <point x="137" y="290"/>
+      <point x="114" y="270" type="curve"/>
+      <point x="132" y="316"/>
+      <point x="250" y="545"/>
+      <point x="294" y="545" type="curve" smooth="yes"/>
+      <point x="310" y="545"/>
+      <point x="337" y="538"/>
+      <point x="353" y="533" type="curve" smooth="yes"/>
+      <point x="372" y="527"/>
+      <point x="400" y="517"/>
+      <point x="415" y="503" type="curve" smooth="yes"/>
+      <point x="501" y="426"/>
+      <point x="500" y="244"/>
+      <point x="500" y="143" type="curve" smooth="yes"/>
+      <point x="500" y="94"/>
+      <point x="495" y="41"/>
+      <point x="467" y="0" type="curve"/>
+      <point x="501" y="10"/>
+      <point x="516" y="18"/>
+      <point x="554" y="18" type="curve" smooth="yes"/>
+      <point x="577" y="18"/>
+      <point x="595" y="13"/>
+      <point x="616" y="6" type="curve"/>
+      <point x="586" y="59"/>
+      <point x="583" y="159"/>
+      <point x="583" y="216" type="curve"/>
+      <point x="585" y="252" type="line"/>
+      <point x="585" y="354"/>
+      <point x="559" y="501"/>
+      <point x="480" y="570" type="curve" smooth="yes"/>
+      <point x="438" y="606"/>
+      <point x="344" y="631"/>
+      <point x="289" y="633" type="curve"/>
+      <point x="259" y="625"/>
+      <point x="246" y="620"/>
+      <point x="221" y="601" type="curve" smooth="yes"/>
+      <point x="146" y="543"/>
+      <point x="24" y="349"/>
+      <point x="24" y="252" type="curve" smooth="yes"/>
+      <point x="24" y="152"/>
+      <point x="118" y="-15"/>
+    </contour>
+    <contour>
+      <point x="189" y="94" type="curve" smooth="yes"/>
+      <point x="178" y="94"/>
+      <point x="155" y="109"/>
+      <point x="155" y="121" type="curve" smooth="yes"/>
+      <point x="155" y="155"/>
+      <point x="205" y="224"/>
+      <point x="230" y="246" type="curve"/>
+      <point x="249" y="249" type="line"/>
+      <point x="274" y="249"/>
+      <point x="283" y="245"/>
+      <point x="294" y="223" type="curve"/>
+      <point x="299" y="209" type="line"/>
+      <point x="299" y="180"/>
+      <point x="262" y="128"/>
+      <point x="242" y="109" type="curve"/>
+      <point x="227" y="104"/>
+      <point x="206" y="94"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>ன spiral + arch into ா foot (form of கதை: ஜெ in the ad)</string>
+    </dict>
+  </lib>
+</glyph>

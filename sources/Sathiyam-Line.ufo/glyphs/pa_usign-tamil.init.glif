@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pa_usign-tamil.init" format="2">
+  <advance width="905"/>
+  <outline>
+    <contour>
+      <point x="698" y="119" type="line"/>
+      <point x="172" y="100" type="line"/>
+      <point x="172" y="932" type="line"/>
+      <point x="64" y="932" type="line"/>
+      <point x="64" y="-11" type="line"/>
+      <point x="698" y="12" type="line"/>
+      <point x="698" y="-272" type="line"/>
+      <point x="805" y="-272" type="line"/>
+      <point x="805" y="939" type="line"/>
+      <point x="698" y="939" type="line"/>
+    </contour>
+  </outline>
+</glyph>

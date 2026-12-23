@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tta_pulli-tamil" format="2">
+  <advance width="734"/>
+  <outline>
+    <contour>
+      <point x="59" y="581" type="line"/>
+      <point x="59" y="-13" type="line"/>
+      <point x="675" y="10" type="line"/>
+      <point x="675" y="101" type="line"/>
+      <point x="151" y="81" type="line"/>
+      <point x="151" y="581" type="line"/>
+    </contour>
+    <contour>
+      <point x="266" y="638" type="line"/>
+      <point x="524" y="638" type="line"/>
+      <point x="524" y="803" type="line"/>
+      <point x="266" y="803" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tta_isign-tamil.init" format="2">
+  <advance width="1107"/>
+  <outline>
+    <contour>
+      <point x="478" y="107" type="line"/>
+      <point x="172" y="96" type="line"/>
+      <point x="172" y="918" type="line"/>
+      <point x="64" y="918" type="line"/>
+      <point x="64" y="-15" type="line"/>
+      <point x="781" y="11" type="line"/>
+      <point x="714" y="-242" type="line"/>
+      <point x="817" y="-269" type="line"/>
+      <point x="893" y="15" type="line"/>
+      <point x="1007" y="19" type="line"/>
+      <point x="1007" y="127" type="line"/>
+      <point x="905" y="123" type="line"/>
+      <point x="905" y="757" type="line" smooth="yes"/>
+      <point x="905" y="859"/>
+      <point x="820" y="941"/>
+      <point x="719" y="938" type="curve" smooth="yes"/>
+      <point x="654" y="937" type="line" smooth="yes"/>
+      <point x="556" y="934"/>
+      <point x="478" y="854"/>
+      <point x="478" y="756" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="585" y="111" type="line"/>
+      <point x="585" y="756" type="line" smooth="yes"/>
+      <point x="585" y="796"/>
+      <point x="617" y="828"/>
+      <point x="657" y="830" type="curve" smooth="yes"/>
+      <point x="722" y="831" type="line" smooth="yes"/>
+      <point x="763" y="833"/>
+      <point x="798" y="799"/>
+      <point x="798" y="757" type="curve" smooth="yes"/>
+      <point x="798" y="119" type="line"/>
+    </contour>
+  </outline>
+</glyph>

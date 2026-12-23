@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hyphen" format="2">
+  <advance width="372"/>
+  <unicode hex="002D"/>
+  <outline>
+    <contour>
+      <point x="36" y="226" type="line"/>
+      <point x="142" y="232"/>
+      <point x="231" y="237"/>
+      <point x="336" y="262" type="curve"/>
+      <point x="322" y="368" type="line"/>
+      <point x="227" y="347"/>
+      <point x="143" y="342"/>
+      <point x="46" y="336" type="curve"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>drawn: head stroke of ta</string>
+    </dict>
+  </lib>
+</glyph>

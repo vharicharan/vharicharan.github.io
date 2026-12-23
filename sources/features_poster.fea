@@ -1,0 +1,12 @@
+# Sathiyam Poster: ss02 picks the individually traced occurrences of the source line.
+feature ss02 {
+    sub ya-tamil aasign-tamil' by aasign-tamil.alt1;
+    sub ka_pulli-tamil ka-tamil' aasign-tamil by ka-tamil.alt1;
+    sub ka-tamil.alt1 aasign-tamil' ka-tamil by aasign-tamil.alt2;
+    sub aasign-tamil.alt2 ka-tamil' by ka-tamil.alt2;
+    sub ta-tamil aasign-tamil' nnna_pulli-tamil by aasign-tamil.alt3;
+} ss02;
+feature kern {
+    pos aasign-tamil.alt2 ka-tamil.alt2 -1;
+    pos aasign-tamil.alt3 nnna_pulli-tamil -1;
+} kern;

@@ -1,0 +1,7 @@
+# Sathiyam Display: facsimile alternates.
+# The long underline tails of the title lettering (img 01) replace the short text tails.
+# The .h1 glyphs carry the traced advance widths, so the title needs no extra pos rules.
+feature ss02 {
+    sub ta_pulli-tamil by ta_pulli-tamil.h1;
+    sub ta_isign-tamil by ta_isign-tamil.h1;
+} ss02;

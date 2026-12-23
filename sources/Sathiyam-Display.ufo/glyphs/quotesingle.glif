@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quotesingle" format="2">
+  <advance width="202"/>
+  <unicode hex="0027"/>
+  <outline>
+    <contour>
+      <point x="36" y="690" type="curve"/>
+      <point x="42" y="594"/>
+      <point x="69" y="518"/>
+      <point x="74" y="430" type="curve"/>
+      <point x="128" y="430" type="line"/>
+      <point x="131" y="472"/>
+      <point x="153" y="551"/>
+      <point x="153" y="567" type="curve" smooth="yes"/>
+      <point x="153" y="599"/>
+      <point x="164" y="665"/>
+      <point x="166" y="706" type="curve"/>
+      <point x="126" y="692"/>
+      <point x="109" y="687"/>
+      <point x="83" y="687" type="curve" smooth="yes"/>
+      <point x="70" y="687"/>
+      <point x="56" y="688"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>drawn: tapered stem</string>
+    </dict>
+  </lib>
+</glyph>

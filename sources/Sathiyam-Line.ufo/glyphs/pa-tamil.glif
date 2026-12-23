@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pa-tamil" format="2">
+  <advance width="633"/>
+  <unicode hex="0BAA"/>
+  <outline>
+    <contour>
+      <point x="69" y="601" type="line"/>
+      <point x="69" y="0" type="line"/>
+      <point x="566" y="19" type="line"/>
+      <point x="566" y="589" type="line"/>
+      <point x="475" y="589" type="line"/>
+      <point x="475" y="107" type="line"/>
+      <point x="161" y="95" type="line"/>
+      <point x="161" y="601" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name=".notdef" format="2">
+  <advance width="500"/>
+  <outline>
+    <contour>
+      <point x="450" y="600" type="line"/>
+      <point x="50" y="600" type="line"/>
+      <point x="50" y="0" type="line"/>
+      <point x="450" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="130" y="80" type="line"/>
+      <point x="130" y="520" type="line"/>
+      <point x="370" y="520" type="line"/>
+      <point x="370" y="80" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>drawn</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni25CC" format="2">
+  <advance width="600"/>
+  <unicode hex="25CC"/>
+  <outline>
+    <contour>
+      <point x="344" y="529" type="line"/>
+      <point x="293" y="561" type="line"/>
+      <point x="256" y="507" type="line"/>
+      <point x="306" y="471" type="line"/>
+    </contour>
+    <contour>
+      <point x="496" y="467" type="line"/>
+      <point x="444" y="499" type="line"/>
+      <point x="407" y="443" type="line"/>
+      <point x="457" y="406" type="line"/>
+    </contour>
+    <contour>
+      <point x="194" y="466" type="line"/>
+      <point x="143" y="498" type="line"/>
+      <point x="106" y="442" type="line"/>
+      <point x="156" y="406" type="line"/>
+    </contour>
+    <contour>
+      <point x="132" y="315" type="line"/>
+      <point x="80" y="348" type="line"/>
+      <point x="40" y="295" type="line"/>
+      <point x="91" y="258" type="line"/>
+    </contour>
+    <contour>
+      <point x="560" y="311" type="line"/>
+      <point x="508" y="345" type="line"/>
+      <point x="471" y="289" type="line"/>
+      <point x="521" y="252" type="line"/>
+    </contour>
+    <contour>
+      <point x="194" y="163" type="line"/>
+      <point x="142" y="196" type="line"/>
+      <point x="102" y="138" type="line"/>
+      <point x="153" y="102" type="line"/>
+    </contour>
+    <contour>
+      <point x="497" y="159" type="line"/>
+      <point x="445" y="191" type="line"/>
+      <point x="408" y="136" type="line"/>
+      <point x="458" y="100" type="line"/>
+    </contour>
+    <contour>
+      <point x="348" y="98" type="line"/>
+      <point x="296" y="131" type="line"/>
+      <point x="257" y="77" type="line"/>
+      <point x="308" y="41" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>? diamonds</string>
+    </dict>
+  </lib>
+</glyph>

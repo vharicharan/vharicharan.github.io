@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="six" format="2">
+  <advance width="521"/>
+  <unicode hex="0036"/>
+  <outline>
+    <contour>
+      <point x="163" y="335" type="curve"/>
+      <point x="174" y="413"/>
+      <point x="220" y="562"/>
+      <point x="320" y="562" type="curve" smooth="yes"/>
+      <point x="372" y="562"/>
+      <point x="381" y="544"/>
+      <point x="394" y="504" type="curve"/>
+      <point x="480" y="576" type="line"/>
+      <point x="428" y="602"/>
+      <point x="380" y="630"/>
+      <point x="321" y="630" type="curve" smooth="yes"/>
+      <point x="242" y="630"/>
+      <point x="167" y="592"/>
+      <point x="117" y="531" type="curve" smooth="yes"/>
+      <point x="76" y="482"/>
+      <point x="33" y="380"/>
+      <point x="33" y="316" type="curve" smooth="yes"/>
+      <point x="33" y="224"/>
+      <point x="27" y="174"/>
+      <point x="83" y="92" type="curve" smooth="yes"/>
+      <point x="130" y="24"/>
+      <point x="197" y="-16"/>
+      <point x="281" y="-16" type="curve" smooth="yes"/>
+      <point x="389" y="-16"/>
+      <point x="491" y="70"/>
+      <point x="491" y="182" type="curve" smooth="yes"/>
+      <point x="491" y="294"/>
+      <point x="392" y="382"/>
+      <point x="280" y="382" type="curve" smooth="yes"/>
+      <point x="229" y="382"/>
+      <point x="201" y="365"/>
+    </contour>
+    <contour>
+      <point x="162" y="245" type="curve"/>
+      <point x="175" y="242" type="line"/>
+      <point x="196" y="287"/>
+      <point x="218" y="320"/>
+      <point x="275" y="320" type="curve" smooth="yes"/>
+      <point x="338" y="320"/>
+      <point x="366" y="260"/>
+      <point x="366" y="196" type="curve" smooth="yes"/>
+      <point x="366" y="125"/>
+      <point x="331" y="50"/>
+      <point x="269" y="50" type="curve" smooth="yes"/>
+      <point x="174" y="50"/>
+      <point x="168" y="177"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>drawn: bowl of ma</string>
+    </dict>
+  </lib>
+</glyph>

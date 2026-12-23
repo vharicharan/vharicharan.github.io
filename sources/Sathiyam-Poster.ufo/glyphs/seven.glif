@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="seven" format="2">
+  <advance width="445"/>
+  <unicode hex="0037"/>
+  <outline>
+    <contour>
+      <point x="426" y="626" type="curve"/>
+      <point x="360" y="604"/>
+      <point x="298" y="599"/>
+      <point x="228" y="599" type="curve" smooth="yes"/>
+      <point x="160" y="599"/>
+      <point x="86" y="602"/>
+      <point x="18" y="609" type="curve"/>
+      <point x="34" y="508" type="line"/>
+      <point x="127" y="506"/>
+      <point x="215" y="506"/>
+      <point x="306" y="501" type="curve"/>
+      <point x="287" y="443"/>
+      <point x="246" y="377"/>
+      <point x="220" y="319" type="curve" smooth="yes"/>
+      <point x="193" y="257"/>
+      <point x="174" y="192"/>
+      <point x="148" y="130" type="curve" smooth="yes"/>
+      <point x="130" y="89"/>
+      <point x="102" y="40"/>
+      <point x="94" y="-4" type="curve"/>
+      <point x="249" y="7" type="line"/>
+      <point x="247" y="27"/>
+      <point x="246" y="45"/>
+      <point x="246" y="64" type="curve" smooth="yes"/>
+      <point x="246" y="154"/>
+      <point x="273" y="237"/>
+      <point x="315" y="315" type="curve" smooth="yes"/>
+      <point x="340" y="361"/>
+      <point x="365" y="404"/>
+      <point x="385" y="453" type="curve" smooth="yes"/>
+      <point x="408" y="511"/>
+      <point x="408" y="544"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>head of ா, stem flare</string>
+    </dict>
+  </lib>
+</glyph>

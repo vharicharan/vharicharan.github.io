@@ -1,0 +1,79 @@
+{
+ "id": "04-2",
+ "style": "line",
+ "font": "/home/user/vharicharan.github.io/fonts/Sathiyam-Line.ttf",
+ "text": "எங்கள் காணிக்கைகள்!",
+ "image": "/home/user/vharicharan.github.io/sources/img/04_header.png",
+ "box": [
+  35,
+  158,
+  744,
+  228
+ ],
+ "features": {
+  "ss02": true
+ },
+ "glyphs": [
+  "e-tamil.init.h1",
+  "nga_pulli-tamil.h1",
+  "ka-tamil.h3",
+  "lla_pulli-tamil.h1",
+  "space",
+  "ka-tamil.init.h1",
+  "aasign-tamil.h1",
+  "nna_isign-tamil.h1",
+  "ka_pulli-tamil.h3",
+  "aisign-tamil.h1",
+  "ka-tamil.h4",
+  "ka-tamil.h5",
+  "lla_pulli-tamil.h2",
+  "exclam.h1"
+ ],
+ "missing_characters": [],
+ "iou": 0.9206,
+ "boundary_mean_px": 0.247,
+ "boundary_p95_px": 0.707,
+ "boundary_max_px": 1.5,
+ "boundary_p95_source_to_font_px": 0.707,
+ "boundary_p95_font_to_source_px": 0.559,
+ "pass": true,
+ "transform": {
+  "scale_px_per_unit": 0.055096,
+  "pa_height_px": 33.06,
+  "origin_x": 36.762,
+  "origin_y": 220.107,
+  "angle_deg_clockwise": -0.001
+ },
+ "colours_rgb": {
+  "background": [
+   74,
+   64,
+   50
+  ],
+  "ink": [
+   162,
+   141,
+   115
+  ]
+ },
+ "components": {
+  "source": 18,
+  "font": 18,
+  "source_specks_ignored": 0,
+  "source_unmatched": [],
+  "font_unmatched": []
+ },
+ "holes": {
+  "source": 26,
+  "font": 26,
+  "source_unmatched_at": [],
+  "font_unmatched_at": []
+ },
+ "default": {
+  "iou": 0.5792,
+  "boundary_mean_px": 1.254,
+  "boundary_p95_px": 3.5,
+  "boundary_max_px": 6.5,
+  "pass": false
+ }
+}

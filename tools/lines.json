@@ -1,0 +1,19 @@
+[
+  {"id": "01", "style": "display", "image": "sources/img/01_title_idhu_sathiyam.png", "text": "இது சத்தியம்", "box": [6, 4, 943, 189], "erase": [[822, 4, 832, 6]], "features": "ss02"},
+  {"id": "02", "style": "text", "image": "sources/img/02_saravana_pictures.png", "text": "சரவணா பிக்சர்ஸ்", "box": [68, 22, 971, 141], "features": "ss02"},
+  {"id": "03-1", "style": "text", "image": "sources/img/03_credits.png", "text": "சிவாஜி கணேசன், சாவித்திரி,", "box": [34, 0, 855, 80], "erase": [[71, 70, 141, 80], [580, 71, 640, 80], [274, 72, 293, 80]], "features": "ss02"},
+  {"id": "03-2", "style": "text", "image": "sources/img/03_credits.png", "text": "எஸ்.வி. சுப்பையா, டி.எஸ். பாலையா,", "box": [30, 67, 897, 150], "erase": [[676, 67, 743, 75], [734, 67, 806, 77]], "features": "ss02"},
+  {"id": "03-3", "style": "text", "image": "sources/img/03_credits.png", "text": "அசோகன், ஜாவர் சீதாராமன்,", "box": [31, 147, 806, 225], "features": "ss02"},
+  {"id": "03-4", "style": "text", "image": "sources/img/03_credits.png", "text": "நாகேஷ், மனோரமா", "box": [29, 225, 572, 300], "erase": [[515, 285, 546, 300], [29, 299, 370, 300]], "features": "ss02"},
+  {"id": "03-5", "style": "text", "image": "sources/img/03_credits.png", "text": "கதை: ஜெயகாந்தன்", "box": [26, 285, 572, 344], "erase": [[26, 285, 378, 298], [378, 285, 440, 297], [440, 285, 478, 293], [478, 285, 516, 298], [546, 285, 572, 298], [180, 340, 202, 344], [506, 341, 528, 344]], "features": "ss02"},
+  {"id": "03-6", "style": "text", "image": "sources/img/03_credits.png", "text": "திரைக்கதை,வசனம்: டைரக்ஷன்:", "box": [29, 338, 914, 411], "erase": [[405, 338, 482, 344]], "features": "ss02"},
+  {"id": "03-7", "style": "text", "image": "sources/img/03_credits.png", "text": "ஸ்ரீதர்", "box": [400, 411, 673, 518], "features": "ss02"},
+  {"id": "04-1", "style": "line", "image": "sources/img/04_header.png", "text": "ரசிகப் பெருமக்களுக்கு", "box": [26, 36, 683, 111], "features": "ss02"},
+  {"id": "04-2", "style": "line", "image": "sources/img/04_header.png", "text": "எங்கள் காணிக்கைகள்!", "box": [35, 158, 744, 228], "features": "ss02"},
+  {"id": "05-films-a", "style": "text", "image": "sources/img/05_full_ad.jpg", "text": "சரவணா பிலிம்ஸ்", "box": [208, 230, 449, 266], "features": "ss02"},
+  {"id": "05-yaar", "style": "poster", "image": "sources/img/05_full_ad.jpg", "text": "யாருக்காக அழுதான்?", "box": [175, 254, 652, 333], "erase": [[175, 254, 560, 265]], "features": "ss02"},
+  {"id": "05-ithu", "style": "display", "image": "sources/img/05_full_ad.jpg", "text": "இது சத்தியம்", "box": [180, 638, 595, 720], "erase": [[180, 638, 380, 640], [420, 638, 550, 640]], "features": "ss02"},
+  {"id": "05-story", "style": "text", "image": "sources/img/05_full_ad.jpg", "text": "கதை: ரா.கி.ரங்கராஜன். டைரக்ஷன்: கே.சங்கர்", "box": [200, 725, 623, 751], "features": "ss02"},
+  {"id": "05-films-b", "style": "text", "image": "sources/img/05_full_ad.jpg", "text": "சரவணா பிலிம்ஸ்", "box": [281, 897, 547, 932], "features": "ss02"},
+  {"id": "05-chennai", "style": "text", "image": "sources/img/05_full_ad.jpg", "text": "சென்னை-18", "box": [333, 931, 499, 956], "features": "ss02"}
+]

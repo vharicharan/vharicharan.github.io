@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ii-tamil" format="2">
+  <advance width="924"/>
+  <unicode hex="0B88"/>
+  <outline>
+    <contour>
+      <point x="151" y="-29" type="line"/>
+      <point x="151" y="489" type="line"/>
+      <point x="479" y="501" type="line"/>
+      <point x="479" y="-12" type="line"/>
+      <point x="571" y="-12" type="line"/>
+      <point x="571" y="505" type="line"/>
+      <point x="865" y="516" type="line"/>
+      <point x="865" y="607" type="line"/>
+      <point x="59" y="576" type="line"/>
+      <point x="59" y="-29" type="line"/>
+    </contour>
+    <contour>
+      <point x="253" y="206" type="line"/>
+      <point x="377" y="206" type="line"/>
+      <point x="377" y="331" type="line"/>
+      <point x="253" y="331" type="line"/>
+    </contour>
+    <contour>
+      <point x="673" y="222" type="line"/>
+      <point x="797" y="222" type="line"/>
+      <point x="797" y="347" type="line"/>
+      <point x="673" y="347" type="line"/>
+    </contour>
+  </outline>
+</glyph>

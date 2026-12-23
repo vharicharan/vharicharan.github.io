@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="pa_pulli-tamil" format="2">
+  <advance width="657"/>
+  <outline>
+    <contour>
+      <point x="205" y="96" type="line"/>
+      <point x="203" y="148"/>
+      <point x="201" y="201"/>
+      <point x="201" y="255" type="curve" smooth="yes"/>
+      <point x="201" y="382"/>
+      <point x="213" y="511"/>
+      <point x="276" y="624" type="curve"/>
+      <point x="213" y="608"/>
+      <point x="166" y="597"/>
+      <point x="111" y="597" type="curve" smooth="yes"/>
+      <point x="87" y="597"/>
+      <point x="61" y="599"/>
+      <point x="32" y="604" type="curve"/>
+      <point x="61" y="519"/>
+      <point x="75" y="413"/>
+      <point x="75" y="306" type="curve" smooth="yes"/>
+      <point x="75" y="194"/>
+      <point x="59" y="82"/>
+      <point x="26" y="-8" type="curve"/>
+      <point x="109" y="3"/>
+      <point x="138" y="24"/>
+      <point x="229" y="24" type="curve" smooth="yes"/>
+      <point x="299" y="24"/>
+      <point x="365" y="24"/>
+      <point x="436" y="21" type="curve"/>
+      <point x="591" y="-26" type="line"/>
+      <point x="580" y="47"/>
+      <point x="574" y="128"/>
+      <point x="574" y="209" type="curve" smooth="yes"/>
+      <point x="574" y="357"/>
+      <point x="595" y="510"/>
+      <point x="649" y="636" type="curve"/>
+      <point x="586" y="614"/>
+      <point x="528" y="598"/>
+      <point x="460" y="598" type="curve" smooth="yes"/>
+      <point x="434" y="598"/>
+      <point x="417" y="602"/>
+      <point x="391" y="606" type="curve"/>
+      <point x="431" y="499"/>
+      <point x="437" y="382"/>
+      <point x="437" y="264" type="curve" smooth="yes"/>
+      <point x="437" y="207"/>
+      <point x="436" y="150"/>
+      <point x="436" y="95" type="curve"/>
+    </contour>
+    <contour>
+      <point x="331" y="959" type="line"/>
+      <point x="162" y="682" type="line"/>
+      <point x="514" y="702" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.sathiyam.source</key>
+      <string>drawn: pa + traced triangle</string>
+    </dict>
+  </lib>
+</glyph>

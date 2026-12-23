@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tta-tamil.init" format="2">
+  <advance width="1117"/>
+  <outline>
+    <contour>
+      <point x="74" y="918" type="line"/>
+      <point x="74" y="-15" type="line"/>
+      <point x="1017" y="19" type="line"/>
+      <point x="1017" y="127" type="line"/>
+      <point x="182" y="96" type="line"/>
+      <point x="182" y="918" type="line"/>
+    </contour>
+  </outline>
+</glyph>
