@@ -128,7 +128,7 @@ def ha_(tail):return U(foot(856),V(0,[(400,440,134),(422,260,138),(386,56,92)]),
       S([(862,380,56),(922,512,80),(1014,572,90),(1118,480,112),(1146,300,130)]+tail))
 ha=ha_([(1096,60,118),(930,-58,86),(620,-96,78),(300,-100,80),(80,-150,104)]);reg('ha',ha,'va + arches of rra, tail of ta',ix=530,cx=660)
 # ka_ssa : ka whose bar runs into ssa
-kss=U(core,S([(498,382,82),(610,386,66),(690,300,92)]),mv(ssa,612));reg('ka_ssa',kss,'ca core joined to ssa',ix=672,cx=860)
+kss=U(core,S([(498,382,82),(610,386,66),(690,300,92)]),mv(ssa,612));reg('ka_ssa',kss,'ca core joined to ssa',ix=672,cx=940,py=8)
 # ---- signs
 isg=U(clip(isign,x0=595).difference(box(637,500,845,668)),Q((597,566),(637,562),(637,668),(595.5,668)))
 def isn(dx):return mv(isg,dx)
@@ -136,13 +136,19 @@ def iis(dx,dy=0):
     return mv(S([(614,575,52),(614,680,62),(668,776,88),(778,806,92),(872,742,96),(868,652,84),(796,622,72),(738,668,64),(760,728,56),(812,734,44)]),dx,dy)
 CONS='ka nga ca nya tta nna ta na pa ma ya ra la va llla lla rra nnna ja sha ssa sa ha ka_ssa'.split()
 def right(n):return G[n+'-tamil'].bounds[2]
+def shoulder(x):
+    """rra / ha have no head bar: a short head grows from the round shoulder into the foot of the i / ii sign"""
+    return S([(x,570,72),(x+66,594,86),(x+128,610,108),(x+154,615,108)])
+SH=dict(rra=486,ha=1034)
 IX=dict(la=-10,ma=8)
 for n in CONS:
     b=G[n+'-tamil'];m=META[n+'-tamil'];dx=m['ix']
     if n=='tta':continue
     if n not in('ma','ta'):reg(n+'_pulli',U(b,pulli(m['cx'],m.get('py',0))),n+' + traced triangle')
-    if n!='ta':reg(n+'_isign',U(b,isn(dx)),n+' + traced i-sign arc of ti')
-    reg(n+'_iisign',U(b if n!='ta' else mv(U(core,ta_tail()),0),iis(dx)),n+' + i-sign arc closed into a ring')
+    if n in SH:b_=U(b,shoulder(SH[n]))
+    else:b_=b
+    if n!='ta':reg(n+'_isign',U(b_,isn(dx)),n+' + traced i-sign arc of ti')
+    reg(n+'_iisign',U(b_ if n!='ta' else mv(U(core,ta_tail()),0),iis(dx)),n+' + i-sign arc closed into a ring')
 reg('tta_pulli',U(tta,pulli(330)),'tta + triangle')
 reg('tta_isign',U(tta,S([(292,70,64),(262,230,84),(300,430,96),(396,560,94),(500,500,104),(520,360,124),(470,130,122),(404,-90,118),(372,-196,136)],cb=8)),'tta + loop and diagonal')
 reg('tta_iisign',U(tta,S([(410,60,58),(300,120,84),(262,280,100),(316,440,98),(430,500,92),(530,440,104),(520,330,92),(440,300,72),(392,352,62),(430,410,44)])),'tta + ringed curl')
@@ -272,9 +278,15 @@ reg('nna_aasign-tamil.old.',nnaa(2),'nna + hooked under-sweep');reg('nnna_aasign
 def rraa():return U(foot(66,88),foot(312),S([(64,90,88),(66,130,88),(74,390,84),(150,556,82),(240,540,98),(300,400,136),(312,200,140),(312,90,142)]),
     S([(322,390,44),(372,512,68),(466,572,80),(560,500,112),(590,370,120),(570,250,84),(624,170,76),(724,190,92),(774,60,124),(690,-90,112),(500,-140,92),(280,-138,86),(110,-152,88),(-10,-112,94),(-72,-10,88),(-38,84,62)],b='w'))
 reg('rra_aasign-tamil.old.',rraa(),'rra + hooked under-sweep')
-def trunk():return S([(150,292,56),(214,330,92),(236,420,104),(180,520,92),(96,520,98),(48,410,100),(100,300,96),(230,262,92),(330,350,112),(400,520,92),(520,574,96),(600,470,112),(560,330,104),(440,240,90),(330,130,96),(250,20,110),(120,-20,104),(30,40,92)],b='w')
-def oldai(n,w):return U(trunk(),mv(G[n+'-tamil'],w))
-for n in('nna','la','lla','nnna'):reg(n+'_aisign-tamil.old.',oldai(n,470),'double-loop trunk (spirals of i) + '+n)
+def trunk():
+    """old ai: closed curl under an arch, the arch running diagonally down to a blunt lower-left end (ad: பாலையா, சென்னை)"""
+    return U(S([(96,470,104),(136,606,80),(272,678,88),(424,630,108),(476,510,132),(406,380,112),(268,268,92),(60,70,134)],cb=132),
+             ring2())
+def ring2():return S([(96,470,104),(196,388,68),(294,470,104),(196,552,62)],closed=True)
+def oldai(n,w=510):
+    """second stroke: from the blunt end up to the letter's left wall at half height"""
+    return U(trunk(),S([(92,84,84),(238,108,66),(388,172,78),(w+58,278,92)]),mv(G[n+'-tamil'],w))
+for n in('nna','la','lla','nnna'):reg(n+'_aisign-tamil.old.',oldai(n),'arch with inner curl and diagonal, rising stroke to '+n)
 # ---- shri
 reg('shri',U(stem(62,132,'barL'),bar(120,400,20,96),S([(420,30,140),(416,250,140),(424,420,130),(494,556,94),(572,520,104),(610,380,134),(612,90,140)]),foot(612,140),head(560,1090,603,7),leg(800,140),
    S([(860,340,60),(960,350,70),(1040,220,124),(960,-20,118),(740,-160,104),(460,-190,96),(180,-180,96),(70,-110,92),(120,-40,66),(230,-50,50)]),iis(1090-763)),'bar of pa, arches of rra, ra, ii-sign')

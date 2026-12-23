@@ -191,7 +191,8 @@ def rules():
 
 
 FEATURE_NAMES = {"ss01": "Modern orthography", "ss02": "Facsimile",
-                 "ss03": "No enlarged initials"}
+                 "ss03": "No enlarged initials", "ss04": "Small credits cut",
+                 "ss05": "Bold names cut", "ss06": "Pictures title cut"}
 
 
 def _names_block(tag):

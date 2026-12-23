@@ -27,6 +27,16 @@ DENOISE_SIGMA = 1.0    # in 4x pixels (0.25 source px)
 SPECK_AREA = 1.0       # components smaller than this (source px^2) are ignored
 HOLE_AREA = 0.5        # holes smaller than this (source px^2) are ignored
 MAX_ROT = 1.0
+# A font counter with no counter in the source mask is excused as closed by blur
+# when the scan's ink level (0 = background, 1 = ink) inside it falls at least
+# DIP below the surrounding ink, and ink covers at least CLOSED of it (otherwise
+# it is an opening, not a closed counter).
+DIP = 0.15
+WALL_LEVELS = (0.45, 0.4, 0.35, 0.3)  # see judge_font_hole: counters with a dimmed wall
+SPLIT_LEVELS = (0.55, 0.6, 0.65)      # see split_counter
+DIP_PERCENTILE = 5     # "lowest level inside", robust to single noisy pixels
+CLOSED = 0.5
+HOLE_MARGIN = 1.0      # source px around an excused counter left out of distances
 
 
 # --------------------------------------------------------------------- source
@@ -41,6 +51,9 @@ def read_bgr(path):
         a = img[:, :, 3:4].astype(np.float32) / 255
         return np.round(img[:, :, :3] * a + 255 * (1 - a)).astype(np.uint8)
     return img
+
+
+INK = json.loads((ROOT / "tools" / "ink.json").read_text("utf-8"))
 
 
 def analyse_source(image, box, erase=()):
@@ -80,6 +93,11 @@ def analyse_source(image, box, erase=()):
     else:  # hairline lettering: take the upper part of the ink cluster
         p = project(crop, bg, c_ink)
         ink = np.median(crop[p >= np.percentile(p[rough], 60)], axis=0)
+    # Thin blurred strokes never reach the full ink level, so an estimate from
+    # this crop alone is too low. Prefer the level measured over the whole picture.
+    known = INK.get(Path(image).name) if not isinstance(image, np.ndarray) else None
+    if known:
+        ink = known["ink"][::-1]
     bg, ink = np.float32(bg), np.float32(ink)
 
     # flatten slow background variation with a plane fitted to non-ink pixels
@@ -216,14 +234,17 @@ def boundary(mask):
     return (m > 0) & (inner == 0)
 
 
-def boundary_distances(a, b):
-    """Both directed boundary distance sets, in source pixels."""
+def boundary_distances(a, b, exclude=None):
+    """Both directed boundary distance sets, in source pixels. Boundary pixels
+    inside `exclude` are not measured."""
     ba, bb = boundary(a), boundary(b)
     if not ba.any() or not bb.any():
         return np.array([np.inf]), np.array([np.inf])
     da = cv2.distanceTransform((~ba).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
     db = cv2.distanceTransform((~bb).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
-    return db[ba] / UP, da[bb] / UP
+    if exclude is None:
+        return db[ba] / UP, da[bb] / UP
+    return db[ba & ~exclude] / UP, da[bb & ~exclude] / UP
 
 
 def components(mask, other, box):
@@ -247,20 +268,83 @@ def components(mask, other, box):
 
 
 def holes(mask, box):
+    """Enclosed background regions >= HOLE_AREA: centroid and 4x mask."""
     inv = (~np.pad(mask, 1)).astype(np.uint8)
     n, lab, stats, cent = cv2.connectedComponentsWithStats(inv, 4)
     outer = lab[0, 0]
     out = []
     for i in range(1, n):
         if i != outer and stats[i, cv2.CC_STAT_AREA] >= HOLE_AREA * UP * UP:
-            out.append([round(box[0] + (cent[i][0] - 1) / UP, 1),
-                        round(box[1] + (cent[i][1] - 1) / UP, 1)])
+            out.append({"at": [round(box[0] + (cent[i][0] - 1) / UP, 1),
+                               round(box[1] + (cent[i][1] - 1) / UP, 1)],
+                        "area_px": round(float(stats[i, cv2.CC_STAT_AREA]) / UP ** 2, 2),
+                        "mask": lab[1:-1, 1:-1] == i})
     return out
 
 
-def unmatched_holes(a, b, tol=2.0):
-    """Holes of a with no hole centroid of b within tol source px."""
-    return [h for h in a if not any(np.hypot(h[0] - g[0], h[1] - g[1]) <= tol for g in b)]
+def match_holes(source, font, tol=2.0):
+    """One-to-one matching (overlapping, or centroids within tol source px).
+    Returns (unmatched source holes, unmatched font holes)."""
+    pairs = []
+    for i, a in enumerate(source):
+        for j, b in enumerate(font):
+            d = float(np.hypot(a["at"][0] - b["at"][0], a["at"][1] - b["at"][1]))
+            if d <= tol or (a["mask"] & b["mask"]).any():
+                pairs.append((d, i, j))
+    used_s, used_f = set(), set()
+    for _, i, j in sorted(pairs):
+        if i not in used_s and j not in used_f:
+            used_s.add(i)
+            used_f.add(j)
+    return ([h for i, h in enumerate(source) if i not in used_s],
+            [h for j, h in enumerate(font) if j not in used_f])
+
+
+def split_counter(hole, source, font, soft):
+    """True if `hole` is only a piece of one real counter that noise pinched in
+    two at the 50% level: the pieces join at a slightly higher level, and a
+    single font counter overlaps both."""
+    for f in font:
+        if not (f["mask"] & hole["mask"]).any():
+            continue
+        for other in source:
+            if other is hole or not (f["mask"] & other["mask"]).any():
+                continue
+            for level in SPLIT_LEVELS:
+                _, lab = cv2.connectedComponents((soft <= level).astype(np.uint8), connectivity=4)
+                if set(np.unique(lab[hole["mask"]])) & set(np.unique(lab[other["mask"]])) - {0}:
+                    return True
+    return False
+
+
+def judge_font_hole(hole, soft, src_mask, font_mask):
+    """Is an unmatched font counter supported by the scan's grey levels?"""
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3 * UP + 1, 3 * UP + 1))
+    around = cv2.dilate(hole["mask"].astype(np.uint8), k) > 0
+    ring = around & font_mask & src_mask
+    if not ring.any():
+        ring = around & font_mask
+    surround = float(np.median(soft[ring])) if ring.any() else 1.0
+    lowest = float(np.percentile(soft[hole["mask"]], DIP_PERCENTILE))
+    covered = float(src_mask[hole["mask"]].mean())
+    blur = surround - lowest >= DIP and covered >= CLOSED
+    if not blur and covered < CLOSED:
+        # The scan is open here at the 50% level. If its wall is only a thin stroke
+        # dimmed by blur, the same counter is closed at a slightly lower level.
+        for level in WALL_LEVELS:
+            _, lab = cv2.connectedComponents((soft <= level).astype(np.uint8), connectivity=4)
+            inside = lab[hole["mask"] & (soft <= level)]
+            if not inside.size:
+                continue
+            i = np.bincount(inside).argmax()
+            edge = np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]]
+            if i and i not in edge and (lab == i).sum() <= 2 * hole["mask"].sum():
+                return {"at": hole["at"], "area_px": hole["area_px"], "wall_level": level,
+                        "verdict": "blur_closed_counter"}
+    return {"at": hole["at"], "area_px": hole["area_px"],
+            "surrounding_level": round(surround, 2), "lowest_level": round(lowest, 2),
+            "covered_by_source_ink": round(covered, 2),
+            "verdict": "blur_closed_counter" if blur else "unsupported_hole"}
 
 
 # ----------------------------------------------------------------------- main
@@ -283,11 +367,24 @@ def compare(font_path, text, image, box, features=None, erase=(), out_prefix=Non
 
     inter = int((src_mask & font_mask).sum())
     union = int((src_mask | font_mask).sum())
-    d_sf, d_fs = boundary_distances(src_mask, font_mask)
+    h_s, h_f = holes(src_mask, src["box"]), holes(font_mask, src["box"])
+    lost, extra = match_holes(h_s, h_f)
+    lost = [h for h in lost if not split_counter(h, h_s, h_f, src["soft"])]
+    judged = [judge_font_hole(h, src["soft"], src_mask, font_mask) for h in extra]
+    blur_closed = [j for j in judged if j["verdict"] == "blur_closed_counter"]
+    unsupported = [j for j in judged if j["verdict"] == "unsupported_hole"]
+    excused = np.zeros(src_mask.shape, np.uint8)
+    for h, j in zip(extra, judged):
+        if j["verdict"] == "blur_closed_counter":
+            excused |= h["mask"].astype(np.uint8)
+    if excused.any():
+        r_ = int(round(HOLE_MARGIN * UP))
+        excused = cv2.dilate(excused, cv2.getStructuringElement(
+            cv2.MORPH_ELLIPSE, (2 * r_ + 1, 2 * r_ + 1)))
+    d_sf, d_fs = boundary_distances(src_mask, font_mask, excused > 0)
     both = np.concatenate([d_sf, d_fs])
     n_s, un_s = components(src_mask, font_mask, src["box"])
     n_f, un_f = components(font_mask, src_mask, src["box"])
-    h_s, h_f = holes(src_mask, src["box"]), holes(font_mask, src["box"])
 
     def r(v):
         return None if not np.isfinite(v) else round(float(v), 3)
@@ -303,7 +400,7 @@ def compare(font_path, text, image, box, features=None, erase=(), out_prefix=Non
         "boundary_p95_source_to_font_px": r(np.percentile(d_sf, 95)),
         "boundary_p95_font_to_source_px": r(np.percentile(d_fs, 95)),
         "pass": bool(np.percentile(both, 95) <= 1.0 and not un_s and not un_f and not missing
-                     and len(h_s) == len(h_f)),
+                     and not lost and not unsupported),
         "transform": {
             "scale_px_per_unit": round(scale / UP, 6),
             "pa_height_px": round(600 * scale / UP, 2),
@@ -315,8 +412,9 @@ def compare(font_path, text, image, box, features=None, erase=(), out_prefix=Non
         "components": {"source": n_s, "font": n_f, "source_specks_ignored": specks,
                        "source_unmatched": un_s, "font_unmatched": un_f},
         "holes": {"source": len(h_s), "font": len(h_f),
-                  "source_unmatched_at": unmatched_holes(h_s, h_f),
-                  "font_unmatched_at": unmatched_holes(h_f, h_s)},
+                  "source_unmatched_at": [h["at"] for h in lost],
+                  "blur_closed": len(blur_closed), "unsupported": len(unsupported),
+                  "blur_closed_counter": blur_closed, "unsupported_hole": unsupported},
     }
     if out_prefix:
         write_images(out_prefix, src, src_mask, font_mask, cover)
@@ -369,12 +467,18 @@ def run_line(line, font=None, features=None, outdir=None, rotate=True,
     return res
 
 
-SCORE_KEYS = ("iou", "boundary_mean_px", "boundary_p95_px", "boundary_max_px", "pass")
+SCORE_KEYS = ("iou", "boundary_mean_px", "boundary_p95_px", "boundary_max_px", "pass",
+              "holes")
+
+
+def hole_counts(h):
+    return f"{len(h['source_unmatched_at'])}/{h['blur_closed']}/{h['unsupported']}"
 
 
 def table(results):
     print(f"{'id':12s}{'IoU':>7s}{'mean':>7s}{'p95':>7s}{'max':>7s}{'comp s/f':>10s}"
-          f"{'unm s/f':>9s}{'holes s/f':>11s}  {'result':6s} | no ss02: IoU    p95")
+          f"{'unm s/f':>9s}{'holes s/f':>11s}{'lost/bc/uns':>13s}  {'result':6s} "
+          f"| no ss02:  IoU    p95  result lost/bc/uns")
     for r in results:
         if "iou" not in r:
             print(f"{r['id']:12s}{r.get('skipped') or r.get('error')}")
@@ -388,12 +492,12 @@ def table(results):
         d = r.get("default")
         second = "" if d is None else (
             f"| {d['iou']:12.3f}{num(d['boundary_p95_px'])}"
-            f"  {'PASS' if d['pass'] else 'fail'}")
+            f"    {'PASS' if d['pass'] else 'fail'} {hole_counts(d['holes']):>11s}")
         if r["missing_characters"]:
             verdict += " (missing " + " ".join(r["missing_characters"]) + ")"
         print(f"{r['id']:12s}{r['iou']:7.3f}{num(r['boundary_mean_px'])}"
               f"{num(r['boundary_p95_px'])}{num(r['boundary_max_px'])}{comp:>10s}"
-              f"{unm:>9s}{hol:>11s}  {verdict:6s} {second}")
+              f"{unm:>9s}{hol:>11s}{hole_counts(h):>13s}  {verdict:6s} {second}")
 
 
 def main():

@@ -36,6 +36,7 @@ modern forms are selected by OpenType feature `ss01`.
 - `ss01` = Modern orthography.
 - `ss02` = Facsimile: as-lettered per-instance alternates and hand spacing that reproduce the ad
   lines exactly. OFF by default. Ad lines are scored with `ss02` on (the default score is also shown).
+- `ss04` / `ss05` / `ss06` = Text-style cuts: Small credits, Bold names, Pictures title.
 - `ss03` = disable enlarged word-initial letters. In the Line style the enlarged `.init` forms are
   ON by default via `calt`.
 - Style-specific rules go in `sources/features_<style>.fea` (owned by that style's agent), appended

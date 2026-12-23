@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="colon" format="2">
+  <advance width="237"/>
+  <unicode hex="003A"/>
+  <note>
+master: traced: colon.small positions, period dots
+</note>
+  <outline>
+    <contour>
+      <point x="74" y="166"/>
+      <point x="43" y="137"/>
+      <point x="43" y="102" type="curve" smooth="yes"/>
+      <point x="43" y="64"/>
+      <point x="71" y="34"/>
+      <point x="109" y="34" type="curve" smooth="yes"/>
+      <point x="144" y="34"/>
+      <point x="175" y="63"/>
+      <point x="175" y="98" type="curve" smooth="yes"/>
+      <point x="175" y="136"/>
+      <point x="147" y="166"/>
+      <point x="109" y="166" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="74" y="496"/>
+      <point x="43" y="467"/>
+      <point x="43" y="432" type="curve" smooth="yes"/>
+      <point x="43" y="394"/>
+      <point x="71" y="364"/>
+      <point x="109" y="364" type="curve" smooth="yes"/>
+      <point x="144" y="364"/>
+      <point x="175" y="393"/>
+      <point x="175" y="428" type="curve" smooth="yes"/>
+      <point x="175" y="466"/>
+      <point x="147" y="496"/>
+      <point x="109" y="496" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

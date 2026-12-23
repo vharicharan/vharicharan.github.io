@@ -188,7 +188,10 @@ def oo_(ring_=False):
     return s
 O=oo_();add('o',O,24,28,src='ன spiral; hook after ழு')
 OO=oo_(True);add('oo',OO,24,28,src='ஒ with closed lower curl')
-add('au',U(O,small(LLA,.80,870,0,9)),24,14,src='ஒ + reduced ள')
+def llaau():
+    """ள of ஔ: the offset stretches the two inner foot tips into each other after curve fitting; trim them apart"""
+    r=small(LLA,.80,870,0,9);return D(r,box(1314,-100,1338,-8))
+add('au',U(O,llaau()),24,14,src='ஒ + reduced ள')
 # ================= signs =================
 add('isign',isign(60,330),-60,45,src='ி arch, stem after ா')
 add('iisign',iisign(60),-330,20,src='ீ arch and curl')

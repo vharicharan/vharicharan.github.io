@@ -17,9 +17,15 @@ from fontTools.ttLib import TTFont
 from ufo2ft import compileTTF
 
 from features import make_fea
+from inset import inset_glyph
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLES = {"display": "Display", "poster": "Poster", "text": "Text", "line": "Line"}
+VERSION = (1, 0)
+# Units moved off every edge at build time. The Text and Line outlines were traced
+# against an ink level that was estimated too low, which made them too heavy;
+# tools/photometric.py measures the correction from the scans' grey levels.
+INSET = json.loads((ROOT / "sources" / "weight.json").read_text("utf-8"))
 MAY_BE_EMPTY = {"space", "uni200C", "uni200D"}
 
 
@@ -99,6 +105,10 @@ def prepare(ufo, style_name, languagesystems=None, style_fea="auto"):
                  "openTypeNameCompatibleFullName", "openTypeNameUniqueID"):
         setattr(info, attr, None)
     info.unitsPerEm = info.unitsPerEm or 1000
+    info.versionMajor, info.versionMinor = VERSION
+    info.openTypeNameVersion = None
+    info.openTypeHeadCreated = info.openTypeHeadCreated or "2026/01/01 00:00:00"
+    info.openTypeOS2Type = []  # installable embedding
 
     # Vertical metrics: the UFO's values win; otherwise extremes + 5%.
     lo, hi = _extremes(ufo)
@@ -130,6 +140,10 @@ def prepare(ufo, style_name, languagesystems=None, style_fea="auto"):
 def build(ufo_path, out_path, style_name, woff2=True, languagesystems=None,
           style_fea="auto"):
     ufo = ufoLib2.Font.open(ufo_path, lazy=False)
+    weights = INSET.get(style_name.lower(), {"": 0})
+    for glyph in ufo:
+        cut = next((c for c in weights if c and c in glyph.name), "")
+        inset_glyph(glyph, weights[cut])
     coverage = prepare(ufo, style_name, languagesystems, style_fea)
     font = compileTTF(ufo, removeOverlaps=True, overlapsBackend="pathops",
                       cubicConversionError=0.0005, useProductionNames=False)
