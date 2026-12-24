@@ -5,6 +5,7 @@ import copy,math
 T,B,F,TOP=547,45,-14,592
 M=340                       # middle bar of ka/ca
 II,EYE,I_=850,690,738       # ii-sign top/eye bottom, i-sign top
+EEW,EEH,EEG=260,170,135        # ee sign (centre lines): arm length, height of each curl, x where the curled end stops short of the stem
 U1,U2=-138,-235             # single sweep, double sweep bottom
 TL,TE=-120,-225             # na/ta tail bar and its end
 BAR=-88                     # upper bar of the double sweep
@@ -152,8 +153,9 @@ def build(tr):
     put('aisign-tamil',t=tr['aisign-tamil'][0],tq=tr['aisign-tamil'][1],mods='traced',x=(0,770))
     es=[(0,300),(205,300,55),(205,B,50),(0,B,55),(0,T,98),(430,T,98),(430,F-6)]
     put('esign-tamil',[es],mods='esign.init divided by 1.56',x=(0,430))
-    ees=es[:5]+[(545,T,98),(545,326,62),(348,326,62),(348,T)]   # esign module, right stem curled back up into the head loop
-    put('eesign-tamil',[ees],mods='esign bowl, side and arch; head loop',x=(0,545))
+    cw,h,cg=EEW,EEH,EEG   # squared C: one left stem, an inward curl below and its mirror image above, both ending inside the C
+    ees=[(cg,T-h),(cw,T-h,55),(cw,T,55),(0,T,55),(0,B,55),(cw,B,55),(cw,B+h,55),(cg,B+h)]
+    put('eesign-tamil',[ees],mods='squared C with mirrored inward curls',x=(0,cw))
     dc=lambda x:[box(x+150+130*math.cos(a*math.pi/4),300+130*math.sin(a*math.pi/4),46,46) for a in range(8)]
     put('uni25CC',q=dc(0),mods='pulli squares',x=(0,300),adv=1)
     put('isign-tamil',[[(0,F+500),(0,I_,105),(330,I_,100),(330,F)]],mods='traced isign (from nna_isign, ca_isign)',x=(0,330))
@@ -163,7 +165,7 @@ def build(tr):
     put('aulengthmark-tamil',t=lla,mods='traced lla',x=(0,757))
     aa=t('aasign-tamil')
     put('osign-tamil',[es],dcq(dc,560),[*sh(aa,1010)],mods='esign, dotted circle, aasign',x=(0,1543))
-    put('oosign-tamil',[ees],dcq(dc,680),[*sh(aa,1130)],mods='eesign, dotted circle, aasign',x=(0,1543))
+    put('oosign-tamil',[ees],dcq(dc,395),[*sh(aa,845)],mods='eesign, dotted circle, aasign',x=(0,1543))
     put('ausign-tamil',[es],dcq(dc,560),[*sh(lla,1010)],mods='esign, dotted circle, lla',x=(0,1767))
     # ---------------------------------------------------------------- vowels
     a=[[(400,T),(400,330,55),(200,330,55),(200,T,85),(600,T,98),(600,B,110),(0,B,72),(0,195,66),(800,195)],[(800,TOP),(800,F)]]

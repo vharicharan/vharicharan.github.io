@@ -41,9 +41,13 @@ def models():
     for n in names:
         m=n+'.init'
         if m in tr: I[m]=dict(st=tr[m][0],q=tr[m][1],w=[WI]*len(tr[m][0]),mods='TRACED',traced=1);continue
-        if n=='eesign-tamil':   # traced ெ.init module + head loop
-            e=tr['esign-tamil.init'][0][0];y=lambda x,v:v+(x-430)*letters.SLOPE
-            st=[e[:4]+[e[4],(850,y(850,896),150),(850,y(850,520),93),(543,y(543,520),93),(543,y(543,896))]];I[m]=dict(st=st,q=[],w=[WI],mods='traced esign.init bowl and side; head loop',traced=0);continue
+        if n=='eesign-tamil':   # the squared C of letters.py, sized and tilted like the traced ெ.init
+            e=tr['esign-tamil.init'][0][0];br,bl=e[2],e[3];top=e[4][1];r=bl[2]
+            k=(br[0]-bl[0])/205;h=(top-bl[1])*letters.EEH/(T-B)   # the sign ெ's lower curl is 205 wide
+            def p(x,y,*rad): X=x*k;return (bl[0]+X,y+X*letters.SLOPE,*rad)
+            cw,cg=letters.EEW,letters.EEG
+            st=[[p(cg,top-h),p(cw,top-h,r),p(cw,top,r),p(0,top,r),p(0,bl[1],r),p(cw,bl[1],r),p(cw,bl[1]+h,r),p(cg,bl[1]+h)]]
+            I[m]=dict(st=st,q=[],w=[WI],mods='squared C with mirrored inward curls, proportions of the traced esign.init',traced=0);continue
         st,q=enlarge(R[n]['st'],R[n]['q']);I[m]=dict(st=st,q=q,w=[WI]*len(st),mods='rule from '+n,traced=0)
     return R,I,out,place
 def geometry(d):

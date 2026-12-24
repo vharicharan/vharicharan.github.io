@@ -114,7 +114,7 @@ Coverage 231/231 non-empty; `coverage_test.py line` 744/744. No overlaps, non-in
 - Not reviewed by a Tamil reader or type designer.
 
 ## 13. Revision round
-- ே is now ெ's bowl, side and arch (same height and baseline) with the right stem curled back into a head loop; .init is built on the traced ெ.init.
+- ே is a squared C: one left stem with an inward curl at the bottom and its mirror image at the top, both ending short of the stem (`EEW,EEH,EEG` in letters.py); .init takes its height and tilt from the traced ெ.init. Curls closed onto the stem, as on ெ, read as B or 8; the earlier head-loop form read like ு.
 - Old forms compared with `sources/Sathiyam-Text.ufo` (`proofs/e_oldforms.png`): the trunk of ணை லை ளை னை is now a separate "2" joined at its foot;
   லை's right arm curls back to close its loop. ணா keeps the notch seen in the larger title trace (`.old.pictures`); Text's other ணா trace has none.
   றா, ணை and ளை have no trace to compare with.

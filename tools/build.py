@@ -22,6 +22,12 @@ from inset import inset_glyph
 ROOT = Path(__file__).resolve().parent.parent
 STYLES = {"display": "Display", "poster": "Poster", "text": "Text", "line": "Line"}
 VERSION = (1, 0)
+COPYRIGHT = ("Copyright 2026 The Sathiyam Project Authors "
+             "(https://github.com/vharicharan/FunWithFonts)")
+LICENSE = ("This Font Software is licensed under the SIL Open Font License, "
+           "Version 1.1. This license is available with a FAQ at: "
+           "https://openfontlicense.org")
+LICENSE_URL = "https://openfontlicense.org"
 # Units moved off every edge at build time. The Text and Line outlines were traced
 # against an ink level that was estimated too low, which made them too heavy;
 # tools/photometric.py measures the correction from the scans' grey levels.
@@ -109,6 +115,9 @@ def prepare(ufo, style_name, languagesystems=None, style_fea="auto"):
     info.openTypeNameVersion = None
     info.openTypeHeadCreated = info.openTypeHeadCreated or "2026/01/01 00:00:00"
     info.openTypeOS2Type = []  # installable embedding
+    info.copyright = COPYRIGHT
+    info.openTypeNameLicense = LICENSE
+    info.openTypeNameLicenseURL = LICENSE_URL
 
     # Vertical metrics: the UFO's values win; otherwise extremes + 5%.
     lo, hi = _extremes(ufo)
