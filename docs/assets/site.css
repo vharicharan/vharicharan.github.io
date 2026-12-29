@@ -4,21 +4,46 @@
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.7 Charter, "Iowan Old Style", Georgia, "Noto Serif", serif; -webkit-text-size-adjust: 100%; }
 a { color: var(--accent); }
 .site-head, .site-foot, main { max-width: 44rem; margin: 0 auto; padding: 1.25rem; }
+.wide .site-head, .wide .site-foot, .wide main { max-width: 54rem; }
+.site-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-head nav { display: flex; gap: 1.1rem; font: .9rem system-ui, sans-serif; }
+.site-head nav a { color: var(--muted); text-decoration: none; }
 .site-name { color: var(--ink); text-decoration: none; font-weight: 700; }
-.site-head { border-bottom: 1px solid var(--line); }
 .site-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; margin-top: 3rem; }
 .tagline, .subtitle { color: var(--muted); font-size: 1.25rem; line-height: 1.5; }
-.meta, .post-list .meta { color: var(--muted); font-size: .9rem; }
+.meta { color: var(--muted); font-size: .9rem; }
+.kicker { display: block; margin: 0; font: 600 .72rem/1.6 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+
 .post-list { list-style: none; padding: 0; }
-.post-list li { border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+.post-list li { border-bottom: 1px solid var(--line); padding: 1.4rem 0; }
 .post-list a { color: inherit; text-decoration: none; display: block; }
-.post-list h2 { margin: 0; font-size: 1.45rem; line-height: 1.3; }
+.post-list .has-cover a { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+.post-list .cover { display: flex; align-items: center; justify-content: center; background: #f4f1ec; border-radius: 4px; padding: .7rem; aspect-ratio: 2 / 1; }
+.post-list .cover img { width: 100%; height: 100%; object-fit: contain; }
+.post-list h2 { margin: .3rem 0; font-size: 1.4rem; line-height: 1.3; }
 .post-list a:hover h2 { color: var(--accent); }
-.post-list p { margin: .4rem 0; color: var(--muted); }
+.post-list p { margin: .3rem 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 600px) { .post-list .has-cover a { grid-template-columns: 1fr; gap: .9rem; } }
+
+.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-top: 1.5rem; font: .85rem/1.8 system-ui, sans-serif; }
+.overview a { display: block; color: var(--ink); text-decoration: none; }
+.overview a:hover { color: var(--accent); }
+.archive h2 { font-size: 1.2rem; margin: 1.2rem 0 .4rem; }
+.archive section { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
+.archive ul { list-style: none; padding: 0; margin: 0; }
+.archive li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .25rem 0; }
+.archive li .meta { white-space: nowrap; }
+
+.brief { border-block: 1px solid var(--line); padding: .9rem 0 .5rem; margin: 1.5rem 0; font-size: 1rem; }
+.brief ul { margin: .4rem 0; padding-left: 1.1rem; }
+.toc { font: .9rem/1.7 system-ui, sans-serif; margin: 1.5rem 0 2rem; }
+.toc ol { margin: .4rem 0; padding-left: 1.3rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
 
 .article { overflow-wrap: break-word; }
 .article h1, .article h2, .article h3, .article h4 { line-height: 1.25; margin: 2em 0 .6em; }
-.article > h1:first-child { margin-top: .5em; font-size: 2.1rem; }
+.article > h1 { margin: .4rem 0 .6em; font-size: 2.1rem; }
 .article img { display: block; height: auto; max-width: 100%; margin: 1.5rem auto; }
 .article img[data-size="25"] { width: 25%; }
 .article img[data-size="50"] { width: 50%; }

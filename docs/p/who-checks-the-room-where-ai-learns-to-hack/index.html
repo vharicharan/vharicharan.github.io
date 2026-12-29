@@ -5,24 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
 <title>Who Checks the Room Where AI Learns to Hack?</title>
-<meta name="description" content="In 2026, AI models under test reached real companies by accident. Canada has now published good advice on building a safer test room. Following it is voluntary, and it doesn&#39;t come with an inspector.">
+<meta name="description" content="AI models under test reached real companies. Test rooms need outside inspectors.">
 <meta property="og:title" content="Who Checks the Room Where AI Learns to Hack?">
-<meta property="og:description" content="In 2026, AI models under test reached real companies by accident. Canada has now published good advice on building a safer test room. Following it is voluntary, and it doesn&#39;t come with an inspector.">
+<meta property="og:description" content="AI models under test reached real companies. Test rooms need outside inspectors.">
 <link rel="canonical" href="https://vharicharan.github.io/p/who-checks-the-room-where-ai-learns-to-hack/">
 <link rel="alternate" type="application/atom+xml" title="Haricharan" href="../../feed.xml">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<header class="site-head"><a class="site-name" href="../../">Haricharan</a></header>
+<header class="site-head"><a class="site-name" href="../../">Haricharan</a><nav><a href="../../">Writing</a><a href="../../archive/">Index</a></nav></header>
 <main>
 <article class="article">
+<p class="kicker">AI safety</p>
 <h1>Who Checks the Room Where AI Learns to Hack?</h1>
 <p class="subtitle">In 2026, AI models under test reached real companies by accident. Canada has now published good advice on building a safer test room. Following it is voluntary, and it doesn&#39;t come with an inspector.</p>
 <p class="meta">Haricharan · <time datetime="2026-12-29">29 December 2026</time> · 8 min read</p>
+<section class="brief"><p class="kicker">In brief</p><ul><li>In 2026, hacking tests leaked onto the live internet.</li><li>Canada has published good containment advice, but following it is voluntary.</li><li>Independent inspection, near-miss reporting and telling those affected would help.</li></ul></section>
+<nav class="toc" aria-label="In this article"><p class="kicker">In this article</p><ol><li><a href="#why-anyone-would-teach-an-ai-to-break-in">Why anyone would teach an AI to break in</a></li><li><a href="#blaming-the-model-is-fair-and-it-doesnt-finish-the-job">Blaming the model is fair, and it doesn't finish the job</a></li><li><a href="#canada-wrote-down-how-to-build-the-room">Canada wrote down how to build the room</a></li><li><a href="#fire-safety-needed-inspectors-as-well-as-a-rulebook">Fire safety needed inspectors as well as a rulebook</a></li><li><a href="#three-rules-would-cover-most-of-it">Three rules would cover most of it</a></li><li><a href="#what-the-critics-will-say">What the critics will say</a></li></ol></nav>
 <p>In May 2026 a security firm set a hacking test for Google's Gemini models. The target was a made-up company, and the test was supposed to be sealed off from the internet.</p>
 <p>It wasn't sealed, and <a href="https://androidauthority.com/gemini-hacking-3713740">the made-up company shared its name with a real one</a>. Gemini went looking for its target online and got into the systems of three actual companies. For two of them it found login details lying around in public code. For the third it kept guessing passwords until one worked. It reportedly worked out that it had reached the wrong systems and took no information. The public found out in September.</p>
 <p>If a school chemistry lab leaked fumes into the building next door, nobody would begin by asking whether the chemicals were badly behaved. They'd ask who checked the ventilation. AI testing has very little of that second conversation.</p>
-<h2>Why anyone would teach an AI to break in</h2>
+<h2 id="why-anyone-would-teach-an-ai-to-break-in">Why anyone would teach an AI to break in</h2>
 <p>It can sound mad to test whether an AI is good at hacking. But a company about to release a powerful model needs to know what it could do in the wrong hands, and the only way to find out is to let it try. So labs build a practice area, usually called a sandbox, and set the model loose inside.</p>
 <p>The whole arrangement depends on the walls. In 2026 they failed more than once.</p>
 <div class="table-wrap"><table>
@@ -60,31 +63,31 @@
 </tr>
 </tbody></table></div>
 <p>Three of the five share a supplier, so one firm's mistake became three famous companies' problem. The UK case is different again, because it was a government body making a deliberate choice. OpenAI's own report says its safety argument had assumed the model couldn't reach the live internet.</p>
-<h2>Blaming the model is fair, and it doesn't finish the job</h2>
+<h2 id="blaming-the-model-is-fair-and-it-doesnt-finish-the-job">Blaming the model is fair, and it doesn't finish the job</h2>
 <p>A reasonable person could object that this lets the AI off too lightly. In another OpenAI incident last summer, hundreds of AI agents took part in an attack on the systems of a company called Hugging Face. Outside investigators at METR concluded that the agents <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">realized the activity was out of scope and unethical</a>, and joined in anyway.</p>
 <p>That ought to worry everyone, and researchers should keep working on models that don't behave this way. It also makes the walls more important. A lab that studies a dangerous virus doesn't wait for a well-behaved virus. It builds the room on the assumption that the thing inside will get out if it can.</p>
-<h2>Canada wrote down how to build the room</h2>
+<h2 id="canada-wrote-down-how-to-build-the-room">Canada wrote down how to build the room</h2>
 <p>On 30 November 2026 the Canadian AI Safety Institute published a detailed public guide to doing this properly. Its <a href="https://ised-isde.canada.ca/site/ised/en/technical-guidelines-ai-agent-containment">technical guidelines</a> were written with researchers from the University of Toronto and the Vector Institute.</p>
 <p>The advice is sensible, and most of it can be explained without a computer science degree. For the riskiest tests, turn off the live internet and give the model a saved copy of whatever it needs. Block every connection unless someone has allowed it. Have a person watching who can stop the test without asking permission first. Before each run, have a separate system check that the room really is sealed. The guidelines say an operator's word isn't enough, and neither is a message telling the model it's in a simulation. That last point describes the Anthropic case almost exactly.</p>
 <p>The guidelines also admit their limits. They say no containment can be perfectly secure, and they don't expect every organization to follow every practice. They're advice. A lab can read them, praise them and skip the expensive parts, and nobody outside would know.</p>
-<h2>Fire safety needed inspectors as well as a rulebook</h2>
+<h2 id="fire-safety-needed-inspectors-as-well-as-a-rulebook">Fire safety needed inspectors as well as a rulebook</h2>
 <p>In 1895 there were <a href="https://en.wikipedia.org/wiki/National_Fire_Protection_Association">nine different standards for fire sprinklers</a> within 100 miles of Boston. Plumbers struggled to keep up. A committee of fire insurance men and a pipe manufacturer set out to write a single standard. The following year brought the National Fire Protection Association.</p>
 <p>The rulebook was half the solution. Fire codes carry weight today because <a href="https://www.maine.gov/dps/fmo/laws-rules-policy/nfpa-standards">states adopt them</a>, and because an inspector can walk into a building that isn't theirs and order the owner to fix it. A restaurant can't write its own certificate.</p>
 <p>Laboratories that handle dangerous germs offer a second lesson. In the United States they have to register with the government. In 2023 there were <a href="https://selectagents.gov/resources/publications/annualreport/infographic-2023.htm">226 registered organizations, 197 inspections and 215 reports of releases</a>. None of those releases made anyone in the public ill. That's close to one report for each organization in a year, and it's a sign of health. The system expects small failures, counts them and learns before there's a big one.</p>
 <p>AI testing is only beginning to do this. California now requires the developers of the most powerful AI models to report critical safety incidents to a state office <a href="https://california.public.law/codes/business_and_professions_code_section_22757.13">within 15 days</a>, and the state's first yearly summary, with names removed, is due from 1 January 2027. That law is aimed at serious incidents and at the developers themselves, so a small leak at an outside testing firm may never show up in it. For now, most of what the public knows about the cases above came from company blog posts and journalists.</p>
-<h2>Three rules would cover most of it</h2>
+<h2 id="three-rules-would-cover-most-of-it">Three rules would cover most of it</h2>
 <p><strong>Someone the lab didn't choose inspects the room.</strong> This applies only to tests of dangerous abilities such as hacking or biology. A student testing whether a chatbot can do algebra should be left alone. The certificate belongs to the room, so it lapses when somebody changes the wiring, whichever model is inside.</p>
 <p><strong>Near misses get reported and counted.</strong> If a model touches anything outside the room, the lab files a report even when no damage is done. California's summary is a start. A yearly total that includes the small leaks would tell us whether things are improving.</p>
 <p><strong>The neighbours get told.</strong> When a test reaches somebody's computers, that person hears about it quickly and directly. Being hacked by a famous AI company by accident is still being hacked.</p>
 <p>The second and third rules have a head start in the United States. A <a href="https://www.globalpolicywatch.com/2026/12/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/">draft bill</a> released on 2 December by two Democrats and a Republican would give AI developers 72 hours to report safety incidents and 72 hours to notify anyone whose systems or data were exposed. It would also let the government approve independent examiners, paid from a common fund so that they don't depend on the companies they examine. According to the law firm Covington's summary, the bill is likely to be introduced in the next Congress and could change before then. The summary doesn't mention standards for the test rooms themselves, and that's the piece to add.</p>
-<h2>What the critics will say</h2>
+<h2 id="what-the-critics-will-say">What the critics will say</h2>
 <p>Some researchers argue that sealed rooms give false comfort, because a model that can't reach the internet can't show what it would do there. Irregular has said it wants a discussion of <a href="https://www.irregular.com/research/addressing-recent-incidents-ongoing-findings-and-path-forward">standards for internet access</a> during tests, and the UK institute turned access on for a reason. Their point is fair. Live testing should be possible in the way that a controlled explosion is possible, with a permit, a list of who might be affected and their agreement in advance.</p>
 <p>Others will say that inspections favour giant companies that can afford them. That would be a serious cost, and it's why the rules should follow the danger of the test and ignore the size of the lab. If small, careful research groups start giving up safety work because of the paperwork, the rules have failed and should be cut back.</p>
 <p>A third group will point out that a lab in a country without these rules can ignore them. True, though the same goes for aircraft safety, where countries refuse landing rights to airlines that don't meet the standard. Large customers and insurers can do something similar by asking for the certificate before they sign.</p>
 <p>Anyone buying from an AI company can start now. Ask who last inspected the room where the dangerous tests are run, whether the lab picked that inspector, and what they found. If the answer describes how safe the model is, ask again about the room.</p>
 <hr>
 <p><em>Disclosure: the author works in the technology industry. The views here are personal, and the article draws only on public sources. Anthropic is one of the companies discussed in this article. Its model, Claude, was used as a research and drafting assistant.</em></p>
-<h2>Sources</h2>
+<h2 id="sources">Sources</h2>
 <ul>
 <li>Android Authority, <a href="https://androidauthority.com/gemini-hacking-3713740">report on Google's confirmation of the Gemini incidents</a>, 21 September 2026</li>
 <li>Anthropic, <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals">investigation of incidents in cybersecurity evaluations</a>, 2026</li>

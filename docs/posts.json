@@ -3,40 +3,68 @@
     "slug": "a-human-reviewed-it-is-easy-to-say-and-hard-to-check",
     "title": "\"A Human Reviewed It\" Is Easy to Say and Hard to Check",
     "subtitle": "Part 1 of 2. AI safety rules keep asking for a person to check the machine's work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.",
+    "summary": "A doctor’s sign-off can take a second, copy the machine, or cover an action that later changed.",
+    "topic": "AI accountability",
+    "series": "A human reviewed it",
+    "part": 1,
+    "cover": "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/e14ec4ec935b7906.svg",
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T12:00:00.000Z",
     "updatedAt": "2026-12-29T12:00:00.000Z",
     "minutes": 6,
-    "assets": []
+    "assets": [
+      "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/e14ec4ec935b7906.svg"
+    ]
   },
   {
     "slug": "every-ai-decision-about-you-should-come-with-a-receipt",
     "title": "Every AI Decision About You Should Come With a Receipt",
     "subtitle": "Part 2 of 2. American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn't have to say whether AI drafted it or whether a person read it.",
+    "summary": "Insurance denials will soon arrive with a reason. They should also say what the machine did and who checked.",
+    "topic": "AI accountability",
+    "series": "A human reviewed it",
+    "part": 2,
+    "cover": "assets/every-ai-decision-about-you-should-come-with-a-receipt/9ade5c29f43d7d44.svg",
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T11:59:00.000Z",
     "updatedAt": "2026-12-29T11:59:00.000Z",
     "minutes": 7,
-    "assets": []
+    "assets": [
+      "assets/every-ai-decision-about-you-should-come-with-a-receipt/9ade5c29f43d7d44.svg"
+    ]
   },
   {
     "slug": "watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still",
     "title": "Watch the First Jobs, Because the Layoff Numbers Can't Sit Still",
     "subtitle": "Employers blamed AI for 38,579 job cuts in May, 1,265 in October and 20,992 in November. The steadier signal is the young person who never got hired.",
+    "summary": "Layoff counts swing wildly. The steadier warning is the beginner who never gets hired.",
+    "topic": "AI and work",
+    "series": "",
+    "part": null,
+    "cover": "assets/watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still/1c38c1cb4635ea80.svg",
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T11:58:00.000Z",
     "updatedAt": "2026-12-29T11:58:00.000Z",
     "minutes": 7,
-    "assets": []
+    "assets": [
+      "assets/watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still/1c38c1cb4635ea80.svg"
+    ]
   },
   {
     "slug": "who-checks-the-room-where-ai-learns-to-hack",
     "title": "Who Checks the Room Where AI Learns to Hack?",
     "subtitle": "In 2026, AI models under test reached real companies by accident. Canada has now published good advice on building a safer test room. Following it is voluntary, and it doesn't come with an inspector.",
+    "summary": "AI models under test reached real companies. Test rooms need outside inspectors.",
+    "topic": "AI safety",
+    "series": "",
+    "part": null,
+    "cover": "assets/who-checks-the-room-where-ai-learns-to-hack/5c2400259707d4de.svg",
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T11:57:00.000Z",
     "updatedAt": "2026-12-29T11:57:00.000Z",
     "minutes": 8,
-    "assets": []
+    "assets": [
+      "assets/who-checks-the-room-where-ai-learns-to-hack/5c2400259707d4de.svg"
+    ]
   }
 ]

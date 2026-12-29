@@ -55,7 +55,7 @@ function fake(route) {
   return send({ message: 'unhandled ' + what }, 500);
 }
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.xml': 'application/xml' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml' };
 const server = createServer((req, res) => {
   let path = decodeURIComponent(req.url.split('?')[0]).slice(1);
   if (path === '' || path.endsWith('/')) path += 'index.html';
@@ -99,6 +99,17 @@ for (const sel of ['h2', 'strong', 'em', 's', 'p code', 'a[href="https://example
 assert.equal(await page.locator('.tiptap td p').nth(2).evaluate((e) => e.style.textAlign), 'right');
 assert.equal(await page.evaluate(() => window.pwned), undefined);
 
+// Listing fields and header image.
+await page.click('.listing summary');
+await page.fill('#summary', 'Short one');
+await page.fill('#brief', 'First point\nSecond point');
+await page.fill('#topic', 'Testing');
+await page.fill('#series', 'A series');
+await page.fill('#part', '1');
+const cover = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 1"><path d="M0 0h2"/></svg>');
+await page.setInputFiles('#cover-file', { name: 'c.svg', mimeType: 'image/svg+xml', buffer: cover });
+await page.waitForSelector('#cover-preview:not([hidden])');
+
 // Image, alignment and width.
 await page.click('.tiptap > p:last-child');
 await page.keyboard.press('End');
@@ -129,6 +140,9 @@ assert.match(html, /\.\.\/\.\.\/assets\/torture-test\/[0-9a-f]{16}\.webp/);
 assert.match(html, /&lt;!-- kept --&gt;/);
 assert.doesNotMatch(html, /SECRET|onclick|pwned=1/);
 assert.equal(JSON.parse(repos[SITE].get('docs/posts.json')).length, 5);
+assert.match(html, /In brief[\s\S]*First point/);
+assert.match(repos[SITE].get('docs/index.html').toString(), /assets\/torture-test\/[0-9a-f]{16}\.svg[\s\S]*Short one/);
+assert.match(repos[SITE].get('docs/archive/index.html').toString(), /id="topic-testing"/);
 
 // Editing a live article does not change the site until Update is pressed.
 await page.click('.tiptap h2');
@@ -139,19 +153,40 @@ assert.doesNotMatch(repos[SITE].get('docs/p/torture-test/index.html').toString()
 await page.click('#publish');
 await status(/Published/);
 assert.match(repos[SITE].get('docs/p/torture-test/index.html').toString(), /Heading two edited/);
-assert.equal([...repos[SITE].keys()].filter((k) => k.startsWith('docs/assets/torture-test/')).length, 1);
+assert.equal([...repos[SITE].keys()].filter((k) => k.startsWith('docs/assets/torture-test/')).length, 2);
+assert.equal(await page.inputValue('#brief'), 'First point\nSecond point');
 
 const reader = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 reader.on('pageerror', (e) => errors.push(e.message));
 await reader.goto(base + 'p/torture-test/');
 assert.ok(await reader.locator('article img').evaluate((i) => i.complete && i.naturalWidth > 0));
+await reader.goto(base);
+await reader.waitForLoadState('load');
+assert.deepEqual(await reader.locator('.cover img').evaluateAll((all) => all.filter((i) => !i.naturalWidth).map((i) => i.src)), []);
 if (shots) {
   await reader.screenshot({ path: `${shots}/torture.png`, fullPage: true });
   await reader.goto(base);
   await reader.screenshot({ path: `${shots}/home.png` });
+  await reader.goto(base + 'archive/');
+  await reader.screenshot({ path: `${shots}/archive.png` });
+  await reader.setViewportSize({ width: 390, height: 844 });
+  await reader.goto(base);
+  await reader.screenshot({ path: `${shots}/phone.png` });
+  await reader.setViewportSize({ width: 1280, height: 900 });
   await reader.goto(base + 'p/who-checks-the-room-where-ai-learns-to-hack/');
   await reader.screenshot({ path: `${shots}/article.png` });
 }
+
+await page.click('#posts button:has-text("Receipt")');
+await status(/Live article/);
+assert.equal(await page.inputValue('#series'), 'A human reviewed it');
+await page.click('#publish');
+await status(/Published/);
+const receipt = JSON.parse(repos[SITE].get('docs/posts/every-ai-decision-about-you-should-come-with-a-receipt.json'));
+assert.equal(receipt.part, 2);
+assert.ok(repos[SITE].has('docs/' + receipt.cover));
+await page.click('#posts button:has-text("Torture Test")');
+await status(/Live article/);
 
 await page.click('#unpublish');
 await status(/Removed/);

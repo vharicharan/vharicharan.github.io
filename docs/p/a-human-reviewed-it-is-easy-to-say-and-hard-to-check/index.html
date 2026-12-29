@@ -5,31 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
 <title>&quot;A Human Reviewed It&quot; Is Easy to Say and Hard to Check</title>
-<meta name="description" content="Part 1 of 2. AI safety rules keep asking for a person to check the machine&#39;s work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.">
+<meta name="description" content="A doctor’s sign-off can take a second, copy the machine, or cover an action that later changed.">
 <meta property="og:title" content="&quot;A Human Reviewed It&quot; Is Easy to Say and Hard to Check">
-<meta property="og:description" content="Part 1 of 2. AI safety rules keep asking for a person to check the machine&#39;s work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.">
+<meta property="og:description" content="A doctor’s sign-off can take a second, copy the machine, or cover an action that later changed.">
 <link rel="canonical" href="https://vharicharan.github.io/p/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/">
 <link rel="alternate" type="application/atom+xml" title="Haricharan" href="../../feed.xml">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<header class="site-head"><a class="site-name" href="../../">Haricharan</a></header>
+<header class="site-head"><a class="site-name" href="../../">Haricharan</a><nav><a href="../../">Writing</a><a href="../../archive/">Index</a></nav></header>
 <main>
 <article class="article">
+<p class="kicker">AI accountability · A human reviewed it, part 1</p>
 <h1>&quot;A Human Reviewed It&quot; Is Easy to Say and Hard to Check</h1>
 <p class="subtitle">Part 1 of 2. AI safety rules keep asking for a person to check the machine&#39;s work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.</p>
 <p class="meta">Haricharan · <time datetime="2026-12-29">29 December 2026</time> · 6 min read</p>
+<section class="brief"><p class="kicker">In brief</p><ul><li>Laws increasingly require a person to approve AI-assisted decisions.</li><li>That approval can be rushed, anchored by the machine’s answer, or detached from what was actually done.</li><li>The fix is a record of how the check happened, not another promise that it will.</li></ul></section>
+<nav class="toc" aria-label="In this article"><p class="kicker">In this article</p><ol><li><a href="#health-insurance-shows-how-much-weight-the-signature-carries">Health insurance shows how much weight the signature carries</a></li><li><a href="#problem-one-the-review-can-take-about-a-second">Problem one: the review can take about a second</a></li><li><a href="#problem-two-a-careful-reviewer-can-still-follow-the-machine">Problem two: a careful reviewer can still follow the machine</a></li><li><a href="#problem-three-the-thing-approved-may-differ-from-the-thing-done">Problem three: the thing approved may differ from the thing done</a></li><li><a href="#what-the-signature-proves-and-what-it-leaves-out">What the signature proves, and what it leaves out</a></li><li><a href="#the-best-argument-for-leaving-the-signature-alone">The best argument for leaving the signature alone</a></li></ol></nav>
 <p>Imagine a school that wants every homework diary signed by a parent. By October the signatures are coming in, and the teacher still can't tell which parents read the page and which ones signed it over breakfast while looking for the car keys.</p>
 <p>Many of the rules now being written for artificial intelligence depend on that kind of signature. A computer recommends something, a person approves it, and the company says a human was in charge. The approval gets recorded. How it was reached usually doesn't.</p>
-<h2>Health insurance shows how much weight the signature carries</h2>
+<h2 id="health-insurance-shows-how-much-weight-the-signature-carries">Health insurance shows how much weight the signature carries</h2>
 <p>In the United States, a doctor often has to ask a patient's insurer for permission before a scan, an operation or an expensive treatment. This is called prior authorization. Insurers use software to handle the requests, and patients worry that a machine will say no without anyone looking at their case.</p>
 <p>State lawmakers have answered by requiring a person. Washington's law says AI <a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5395-S2.E%20SBR%20FBR%2026.htm">can't be the sole means</a> used to deny, delay or modify care. Colorado's, which takes effect on 1 January 2027, says a denial on medical grounds can't rest only on an AI system's output <a href="https://leg.colorado.gov/laws/session-laws/HB26-1139/325/download">without human review and approval</a>. The health research group KFF counted <a href="https://www.kff.org/private-insurance/issue-brief/regulation-of-ai-in-prior-authorization-and-claims-review-a-look-at-federal-and-state-consumer-protections/">nine states with laws in this area</a> by late April 2026, and <a href="https://www.hklaw.com/en/insights/publications/2026/12/ai-in-healthcare-end-of-year-report">Iowa, Minnesota and Colorado</a> all signed theirs after that.</p>
 <p>These laws are a reasonable response to a real fear. They also assume that when a person approves a decision, that person has examined it, which is the assumption the rest of this article tests.</p>
-<h2>Problem one: the review can take about a second</h2>
+<h2 id="problem-one-the-review-can-take-about-a-second">Problem one: the review can take about a second</h2>
 <p>In 2023 the news organization ProPublica obtained internal documents from the insurer Cigna. They described a program that compared each claim with a list of accepted diagnoses and flagged the mismatches for a company doctor to sign off. Over two months, doctors denied more than 300,000 payment requests this way, spending <a href="https://www.propublica.org/article/cigna-pxdx-medical-health-insurance-rejection-claims">an average of 1.2 seconds on each</a>. One former Cigna doctor said it took "all of 10 seconds to do 50 at a time."</p>
 <p>Multiply it out. At 1.2 seconds each, 300,000 decisions add up to 100 hours, or two and a half ordinary working weeks for one person.</p>
 <p>Cigna called the reporting biased and incomplete. It said the system was built to speed up payment for routine tests, and that because the reviews happened after treatment, nobody was refused care. The program was also a simple matching tool and far less capable than today's AI. The case still matters here, because every one of those denials had a doctor's name behind it, and a rule that asks only for a doctor's approval would have been satisfied each time.</p>
-<h2>Problem two: a careful reviewer can still follow the machine</h2>
+<h2 id="problem-two-a-careful-reviewer-can-still-follow-the-machine">Problem two: a careful reviewer can still follow the machine</h2>
 <p>Suppose the reviewer has plenty of time and wants to do a good job. There's a second difficulty, and anyone who has seen a friend's answer before working out a maths problem will recognise it. Once you've seen an answer, it's harder to come up with your own.</p>
 <p>Researchers tested this with 27 radiologists, the doctors who read medical scans. Each read <a href="https://www.rsna.org/news/2023/may/ai-bias-may-impair-accuracy">50 mammograms</a> alongside suggestions that they were told came from an AI. Some of the suggestions had been made wrong on purpose.</p>
 <div class="table-wrap"><table>
@@ -53,11 +56,11 @@
 </tbody></table></div>
 <p>Experience helped, but the experts were still wrong more often than right once the suggestion pointed the wrong way. Psychologists call this automation bias. It was a small study in an artificial setting, so the exact percentages won't carry over to a busy hospital or an insurance office. The direction of the effect is the part to worry about, because a human reviewer is there mainly for the cases the machine gets wrong.</p>
 <p>A better routine would have the reviewer write down a view first and see the machine's view second. That's slower, so somebody has to decide it's worth the time and build the process around it.</p>
-<h2>Problem three: the thing approved may differ from the thing done</h2>
+<h2 id="problem-three-the-thing-approved-may-differ-from-the-thing-done">Problem three: the thing approved may differ from the thing done</h2>
 <p>The newest version of the problem comes from AI agents, which are programs that take actions as well as answering questions. An agent might book a flight, send a payment or delete a set of files. The usual safety feature is a box that pops up and asks a person to approve the next step.</p>
 <p>A <a href="https://arxiv.org/abs/2610.21063">paper posted in October 2026</a> examined ten of the software systems that agents run on. In four of the eight where the authors could test it, the details of an action could change after the person had clicked approve. Think of a parent who signs a permission slip for the museum and later learns that the bus went to a water park. The signature is real, and it belongs to a different trip.</p>
 <p>The same paper found that none of the ten systems produced an approval record that an outsider could verify. A separate researcher, writing in September, <a href="https://www.alphaxiv.org/abs/2609.21081.md">showed the swap working</a> in several released versions of agent software, while one widely used toolkit correctly refused it. So the flaw can be fixed. Both papers are early and haven't been through full peer review, and neither tells us how often this happens outside a test.</p>
-<h2>What the signature proves, and what it leaves out</h2>
+<h2 id="what-the-signature-proves-and-what-it-leaves-out">What the signature proves, and what it leaves out</h2>
 <p>Put the three cases side by side and the gap is easy to see.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -84,14 +87,14 @@
 </tr>
 </tbody></table></div>
 <p>The middle column barely changes from row to row, so a regulator reading only that column would see three healthy processes.</p>
-<h2>The best argument for leaving the signature alone</h2>
+<h2 id="the-best-argument-for-leaving-the-signature-alone">The best argument for leaving the signature alone</h2>
 <p>A fair critic would say this asks too much of a simple safeguard. Quick reviews aren't always bad ones. A specialist can spot an obvious case in seconds, and forcing them to wait would waste time that sick people need. A named human also gives a patient someone to complain about and gives a court someone to question, which a computer program can't offer. And hurried paperwork was a problem long before AI arrived.</p>
 <p>Most of that is right. Human review is worth keeping, and a stopwatch would be a poor way to measure it. A two-second decision on one easy case tells you very little. An average of about a second across 300,000 cases tells you a lot, but only if somebody wrote the times down and somebody else was allowed to look at them.</p>
 <p>That is why the record matters more than another promise to keep humans involved. If you sit on a board, run a hospital department or buy software that makes recommendations about people, there's a useful question to put to the supplier: "Pick one decision from last Tuesday and show us how the human checked it." A company with a real process can answer from its files, and you'll learn a lot if all it can send you is a policy document.</p>
 <p><a href="../every-ai-decision-about-you-should-come-with-a-receipt/">Part 2</a> looks at what a good answer would contain, and at why the new system for American insurance decisions, due on 1 January 2027, still can't be relied on to provide one.</p>
 <hr>
 <p><em>Disclosure: the author works in the technology industry. The views here are personal, and the article draws only on public sources. Claude, made by Anthropic, was used as a research and drafting assistant.</em></p>
-<h2>Sources</h2>
+<h2 id="sources">Sources</h2>
 <ul>
 <li>Washington State Legislature, <a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5395-S2.E%20SBR%20FBR%2026.htm">final bill report on SB 5395</a>, 2026</li>
 <li>Colorado General Assembly, <a href="https://leg.colorado.gov/laws/session-laws/HB26-1139/325/download">HB26-1139 session law</a>, 2026</li>

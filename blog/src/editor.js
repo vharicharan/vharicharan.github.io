@@ -40,6 +40,7 @@ let gh, cfg, site;
 let published = [];
 let drafts = []; // {id, sha}
 let current = null; // {id, sha, slug, publishedAt, version, savedVersion}
+let cover = ''; // header image as a data: URL
 let timer, firstDirtyAt = 0, saving = Promise.resolve(), loading = false;
 
 const status = (text, kind = '') => { $('status').textContent = text; $('status').className = kind; };
@@ -204,6 +205,8 @@ $('md-file').onchange = async (e) => {
 const snapshot = () => ({
   title: $('title').value.trim(), subtitle: $('subtitle').value.trim(), date: $('date').value || today(),
   slug: current.slug || slugify($('slug').value || $('title').value), publishedAt: current.publishedAt || null,
+  summary: $('summary').value.trim(), brief: $('brief').value.split('\n').map((l) => l.trim()).filter(Boolean),
+  topic: $('topic').value.trim(), series: $('series').value.trim(), part: Number($('part').value) || null, cover,
   html: editor.getHTML(), updatedAt: new Date().toISOString(),
 });
 
@@ -285,15 +288,43 @@ async function refreshList() {
   drawList();
 }
 
+function setCover(src) {
+  cover = src || '';
+  $('cover-preview').hidden = $('cover-remove').hidden = !cover;
+  if (cover) $('cover-preview').src = cover;
+  else $('cover-preview').removeAttribute('src');
+}
+$('cover-pick').onclick = () => $('cover-file').click();
+$('cover-remove').onclick = () => { setCover(''); changed(); };
+$('cover-file').onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try { setCover(await toDataUrl(file)); changed(); } catch (err) { fail(err); }
+};
+
 // Published pages keep images as files; the editor holds them inline so republishing is lossless.
+async function assetUrl(path) {
+  const file = await gh.read(cfg.repo, 'docs/' + path, cfg.branch, { raw: true });
+  if (!file) return path;
+  const ext = path.split('.').pop();
+  return `data:image/${{ jpg: 'jpeg', svg: 'svg+xml' }[ext] || ext};base64,${file.base64}`;
+}
+
 async function inlineImages(html) {
   for (const path of new Set([...html.matchAll(/src="(assets\/[^"]+)"/g)].map((m) => m[1]))) {
-    const file = await gh.read(cfg.repo, 'docs/' + path, cfg.branch, { raw: true });
-    if (!file) continue;
-    const ext = path.split('.').pop();
-    html = html.split(`src="${path}"`).join(`src="data:image/${{ jpg: 'jpeg', svg: 'svg+xml' }[ext] || ext};base64,${file.base64}"`);
+    html = html.split(`src="${path}"`).join(`src="${await assetUrl(path)}"`);
   }
   return html;
+}
+
+async function readLive(slug) {
+  const file = await gh.read(cfg.repo, `docs/posts/${slug}.json`, cfg.branch);
+  if (!file) return null;
+  const doc = JSON.parse(file.text);
+  doc.html = await inlineImages(doc.html);
+  if (doc.cover) doc.cover = await assetUrl(doc.cover);
+  return doc;
 }
 
 async function openPost(id) {
@@ -306,16 +337,26 @@ async function openPost(id) {
     if (copy?.dirty) { doc = copy.doc; sha = copy.sha; dirty = true; }
     else if (remote) doc = JSON.parse(remote.text);
     else {
-      const live = await gh.read(cfg.repo, `docs/posts/${id}.json`, cfg.branch);
-      if (live) { doc = JSON.parse(live.text); doc.html = await inlineImages(doc.html); }
-      else doc = { title: '', subtitle: '', date: today(), html: '' };
+      doc = (await readLive(id)) || { title: '', subtitle: '', date: today(), html: '' };
     }
     const live = published.find((p) => p.slug === id);
+    // Drafts saved before these fields existed must not wipe them from the live article.
+    if (live && doc.summary === undefined) {
+      const { summary = '', brief = [], topic = '', series = '', part = null, cover: image = '' } = (await readLive(id)) || {};
+      doc = { ...doc, summary, brief, topic, series, part, cover: image };
+    }
     loading = true;
     current = { id, sha, slug: live?.slug || null, publishedAt: live?.publishedAt || null, version: dirty ? 1 : 0, savedVersion: 0 };
     $('title').value = doc.title;
     $('subtitle').value = doc.subtitle || '';
     $('date').value = doc.date;
+    $('summary').value = doc.summary || '';
+    $('brief').value = (doc.brief || []).join('\n');
+    $('topic').value = doc.topic || '';
+    $('series').value = doc.series || '';
+    $('part').value = doc.part || '';
+    setCover(/^data:image\//.test(doc.cover || '') ? doc.cover : '');
+    for (const key of ['topic', 'series']) $(key + 's').replaceChildren(...[...new Set(published.map((p) => p[key]).filter(Boolean))].map((v) => new Option(v)));
     $('slug').value = live ? live.slug : '';
     $('slug').disabled = !!live;
     $('slug').placeholder = slugify(doc.title);
@@ -431,7 +472,7 @@ $('new').onclick = async () => {
   $('title').focus();
 };
 $('posts').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (b) openPost(b.dataset.id); };
-for (const id of ['title', 'subtitle', 'date', 'slug']) $(id).addEventListener('input', changed);
+for (const id of ['title', 'subtitle', 'date', 'slug', 'summary', 'brief', 'topic', 'series', 'part']) $(id).addEventListener('input', changed);
 $('disconnect').onclick = async () => {
   await save();
   if (!confirm('Remove the access token from this browser?')) return;

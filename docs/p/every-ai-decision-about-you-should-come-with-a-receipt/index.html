@@ -5,33 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
 <title>Every AI Decision About You Should Come With a Receipt</title>
-<meta name="description" content="Part 2 of 2. American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn&#39;t have to say whether AI drafted it or whether a person read it.">
+<meta name="description" content="Insurance denials will soon arrive with a reason. They should also say what the machine did and who checked.">
 <meta property="og:title" content="Every AI Decision About You Should Come With a Receipt">
-<meta property="og:description" content="Part 2 of 2. American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn&#39;t have to say whether AI drafted it or whether a person read it.">
+<meta property="og:description" content="Insurance denials will soon arrive with a reason. They should also say what the machine did and who checked.">
 <link rel="canonical" href="https://vharicharan.github.io/p/every-ai-decision-about-you-should-come-with-a-receipt/">
 <link rel="alternate" type="application/atom+xml" title="Haricharan" href="../../feed.xml">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<header class="site-head"><a class="site-name" href="../../">Haricharan</a></header>
+<header class="site-head"><a class="site-name" href="../../">Haricharan</a><nav><a href="../../">Writing</a><a href="../../archive/">Index</a></nav></header>
 <main>
 <article class="article">
+<p class="kicker">AI accountability · A human reviewed it, part 2</p>
 <h1>Every AI Decision About You Should Come With a Receipt</h1>
 <p class="subtitle">Part 2 of 2. American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn&#39;t have to say whether AI drafted it or whether a person read it.</p>
 <p class="meta">Haricharan · <time datetime="2026-12-29">29 December 2026</time> · 7 min read</p>
+<section class="brief"><p class="kicker">In brief</p><ul><li>From 2027, many US insurers must send a specific reason with each denial.</li><li>They still need not say whether AI drafted it or a person read it.</li><li>A five-line receipt would let someone check.</li></ul></section>
+<nav class="toc" aria-label="In this article"><p class="kicker">In this article</p><ol><li><a href="#a-new-channel-opens-on-1-january-2027">A new channel opens on 1 January 2027</a></li><li><a href="#most-of-the-pieces-already-exist">Most of the pieces already exist</a></li><li><a href="#the-states-tell-regulators-more-than-they-tell-patients">The states tell regulators more than they tell patients</a></li><li><a href="#what-a-receipt-would-say">What a receipt would say</a></li><li><a href="#the-strongest-objections">The strongest objections</a></li><li><a href="#what-to-do-before-anyone-makes-you">What to do before anyone makes you</a></li></ol></nav>
 <p>When you return a broken toaster, the shop asks for the receipt. It doesn't ask whether you're an honest person. The slip of paper lists the item, the price, the date and the till, and that settles most arguments before they start.</p>
 <p><a href="../a-human-reviewed-it-is-easy-to-say-and-hard-to-check/">Part 1</a> showed that "a human reviewed it" can be true on paper when the review took a second, when the reviewer copied the machine, or when the approved action was swapped for another one. This part is about the receipt that would let someone check.</p>
-<h2>A new channel opens on 1 January 2027</h2>
+<h2 id="a-new-channel-opens-on-1-january-2027">A new channel opens on 1 January 2027</h2>
 <p>Prior authorization is the step where a doctor asks an insurer for permission before treating a patient. Much of it still runs on faxes, phone calls and web forms. A federal rule changes that. From 1 January 2027, with <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">exact dates that vary by type of insurer</a>, Medicare Advantage plans, Medicaid programs and many plans sold on the federal insurance marketplace must run a digital connection that lets a doctor's software send a request and get an answer back.</p>
 <p>The answer has to say one of three things. The request is approved, along with when the approval ends. It's denied, with a specific reason. Or the insurer needs more information. Prescription drugs are left out for now.</p>
 <p>This is a real improvement for patients, since a specific reason is something a doctor can argue with. But the government's fact sheet on the rule never mentions AI. When the rule was being written, people asked for exactly that. One commenter wanted each decision to state whether AI was used and whether a human was involved. The agency replied that how decisions get made was <a href="https://www.cms.gov/files/document/cms-0057-f.pdf">outside the scope of the rule</a> (pages 422 and 423), although decisions made with AI must still follow the other rules that apply.</p>
-<h2>Most of the pieces already exist</h2>
+<h2 id="most-of-the-pieces-already-exist">Most of the pieces already exist</h2>
 <p>Engineers have built much of what's needed. Health software talks in a shared language called FHIR, and two sets of instructions for that language matter here.</p>
 <p>The first covers prior authorization messages. Its <a href="https://hl7.org/fhir/us/davinci-pas/en/StructureDefinition-extension-claimResponseReviewer.html">current version</a> has a place to name the reviewer and a yes-or-no box for "was human reviewed." <a href="https://hl7.org/fhir/us/davinci-pas/en/StructureDefinition-profile-claimresponse.html">Filling it in is optional</a>. The older version that the government recommended in 2024 doesn't have the box, which was <a href="https://github.com/HL7/davinci-pas/blob/master/input/pagecontent/changelog.md">added in version 2.2.0</a>.</p>
 <p>The second is a newer guide, <a href="http://hl7.org/fhir/uv/aitransparency/en/index.html">AI Transparency on FHIR</a>, which adds a label to any record that AI produced or influenced. Anyone who follows the guide <a href="https://build.fhir.org/ig/HL7/aitransparency-ig/branches/main/en/requirements.html">must apply the label</a>. Details about who checked the AI's work go in a separate, optional section. Following the guide is itself voluntary, and the fact sheet's list of recommended guides doesn't include it.</p>
 <p>So a denial can travel through the new channel in perfect order, with a proper reason attached, and leave the doctor on the other end with no idea whether a person ever opened the file.</p>
 <p>There's some movement. In April 2026 the government <a href="https://www.cms.gov/files/document/cms-0062-p-comment-guide.pdf">proposed</a> moving to the newer version of the prior authorization instructions, the one with the reviewer box. The American College of Physicians used the comment period to ask that insurers <a href="https://www.acponline.org/sites/default/files/acp-policy-library/letters/acp_comments_re_cms_interoperability_standards_and_epa_for_drugs_june_2026.pdf">disclose when AI is used</a>. Searches on 29 December 2026 turned up no final version of that rule.</p>
-<h2>The states tell regulators more than they tell patients</h2>
+<h2 id="the-states-tell-regulators-more-than-they-tell-patients">The states tell regulators more than they tell patients</h2>
 <p>Some states have gone further, each in its own way.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -58,7 +61,7 @@
 </tr>
 </tbody></table></div>
 <p>Colorado's could prove the strongest of the three, because a log kept case by case can be checked against an individual decision. Utah, according to <a href="https://www.kff.org/private-insurance/issue-brief/regulation-of-ai-in-prior-authorization-and-claims-review-a-look-at-federal-and-state-consumer-protections/">KFF</a>, requires insurers to tell each member that AI is used, which is a general notice about the company. Nothing in the texts reviewed for this article gives a patient holding a denial letter a clear right to learn what happened in their own case. The patient is the person with the most reason to ask.</p>
-<h2>What a receipt would say</h2>
+<h2 id="what-a-receipt-would-say">What a receipt would say</h2>
 <p>A useful receipt needs five lines. The example is invented.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -91,19 +94,19 @@
 <p>Each line answers one of the failures from Part 1. The times expose the one-second review. The second line shows whether the reviewer had enough to form an opinion, and the last one shows whether they changed anything. The fingerprint, a short code that comes out differently if even one word of the decision is altered, catches the swap.</p>
 <p>Look again at the second line of the example. The X-ray report was missing. A patient who learns that can fix the problem with one phone call. A patient who's told only that the scan was "not medically necessary" may give up.</p>
 <p>Different people need different amounts of this. The patient and their doctor should get the first two lines with every denial, plus the reviewer's type of qualification. The full receipt, licence number and all, should stay in the insurer's files and be handed to a regulator who asks for it. Regulators don't need to read every one. Tax authorities don't audit every return either, and people still keep their paperwork.</p>
-<h2>The strongest objections</h2>
+<h2 id="the-strongest-objections">The strongest objections</h2>
 <p><strong>People will game it.</strong> A reviewer who knows the clock is running can open a file, make a coffee and sign seven minutes later. That's true, so the times should be used to find patterns. An honest office will show a spread, with easy cases going quickly and hard ones slowly. An office where every review takes exactly seven minutes has given itself away.</p>
 <p><strong>It will scare people off useful AI.</strong> If a denial says a machine drafted it, patients may assume the worst, and companies may drop tools that make fewer mistakes than tired humans do. The fix is to put the line on approvals as well as denials, so people see what the machine gets right.</p>
 <p><strong>It hands ammunition to lawyers.</strong> It does, and it also protects the insurer that did the work properly. A company facing a claim that nobody read the file would be glad to have a page showing who read it and when.</p>
 <p><strong>It costs money.</strong> Modern case-handling software usually knows when a file was opened, who opened it and what changed. Saving that is cheap compared with rebuilding it for a court two years later. Small insurers and clinics will need their suppliers to do the work, which is a good reason to write it into contracts now.</p>
 <p>One finding would sink the whole idea. Suppose regulators sampled a few thousand receipts and found that denials with thorough-looking ones were overturned on appeal just as often as denials with thin ones. The receipt would then be measuring neat paperwork, and it should be scrapped or redesigned.</p>
-<h2>What to do before anyone makes you</h2>
+<h2 id="what-to-do-before-anyone-makes-you">What to do before anyone makes you</h2>
 <p>This article's forecast is that by 31 December 2027 the federal government won't have finalized a requirement to say, on each prior authorization decision, whether AI was involved. That can be checked on the day.</p>
 <p>A hospital or doctors' group signing a contract with an insurer can ask for the reviewer box to be filled in on every denial. An insurer buying AI can refuse any tool that won't record what it drafted and what the human changed. A board member can ask for ten receipts, picked at random by someone outside the team that made the decisions.</p>
 <p>The same five lines would work for a loan application turned down by a bank, a job application filtered out before an interview, or a benefits claim that got stuck. In each case a company or a government will say a person was involved. The applicant should be able to ask what that person saw, and get an answer that was written down at the time.</p>
 <hr>
 <p><em>Disclosure: the author works in the technology industry. The views here are personal, and the article draws only on public sources. Claude, made by Anthropic, was used as a research and drafting assistant.</em></p>
-<h2>Sources</h2>
+<h2 id="sources">Sources</h2>
 <ul>
 <li>Centers for Medicare &amp; Medicaid Services, <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">fact sheet on the Interoperability and Prior Authorization final rule</a>, 17 January 2024</li>
 <li>Centers for Medicare &amp; Medicaid Services, <a href="https://www.cms.gov/files/document/cms-0057-f.pdf">final rule CMS-0057-F, display copy</a>, pages 422 and 423</li>

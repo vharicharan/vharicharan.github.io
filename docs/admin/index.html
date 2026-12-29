@@ -58,6 +58,19 @@
       <input id="title" placeholder="Title" aria-label="Title">
       <input id="subtitle" placeholder="Subtitle (optional)" aria-label="Subtitle">
       <div class="fields"><label>Date <input type="date" id="date"></label><label>Web address /p/ <input id="slug"></label></div>
+      <details class="listing"><summary>Summary, topic and header image</summary>
+        <label>One-line summary (front page) <input id="summary"></label>
+        <label>In brief: one point per line (top of article) <textarea id="brief" rows="3"></textarea></label>
+        <div class="fields">
+          <label>Topic <input id="topic" list="topics"></label>
+          <label>Series <input id="series" list="seriess"></label>
+          <label>Part <input id="part" type="number" min="1"></label>
+        </div>
+        <datalist id="topics"></datalist><datalist id="seriess"></datalist>
+        <p>Header image (front page): <button type="button" id="cover-pick">Choose image</button> <button type="button" id="cover-remove" hidden>Remove</button></p>
+        <img id="cover-preview" alt="Header image preview" hidden>
+        <input type="file" id="cover-file" accept="image/*" hidden>
+      </details>
       <div id="toolbar" role="toolbar" aria-label="Formatting"></div>
       <div id="editor"></div>
       <input type="file" id="image-file" accept="image/*" multiple hidden>
