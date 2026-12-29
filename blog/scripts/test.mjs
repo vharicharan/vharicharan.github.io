@@ -55,7 +55,7 @@ function fake(route) {
   return send({ message: 'unhandled ' + what }, 500);
 }
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.woff2': 'font/woff2' };
 const server = createServer((req, res) => {
   let path = decodeURIComponent(req.url.split('?')[0]).slice(1);
   if (path === '' || path.endsWith('/')) path += 'index.html';
@@ -105,8 +105,9 @@ await page.fill('#summary', 'Short one');
 assert.match(await page.textContent('#summary-count'), /2 words, too short/);
 await page.fill('#brief', 'First point\nSecond point');
 await page.fill('#topic', 'Testing');
-await page.fill('#series', 'A series');
-await page.fill('#part', '1');
+await page.fill('#series', 'A human reviewed it');
+await page.fill('#part', '3');
+assert.equal(await page.inputValue('#tone'), '3', 'a new topic should get the first unused colour');
 const cover = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 1"><path d="M0 0h2"/></svg>');
 await page.setInputFiles('#cover-file', { name: 'c.svg', mimeType: 'image/svg+xml', buffer: cover });
 await page.waitForSelector('#cover-preview:not([hidden])');
@@ -142,6 +143,9 @@ assert.match(html, /&lt;!-- kept --&gt;/);
 assert.doesNotMatch(html, /SECRET|onclick|pwned=1/);
 assert.equal(JSON.parse(repos[SITE].get('docs/posts.json')).length, 5);
 assert.match(html, /In brief[\s\S]*First point/);
+assert.match(html, /<body class="post tone-3">/);
+const partOne = () => repos[SITE].get('docs/p/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/index.html').toString();
+assert.match(partOne(), /Part 1 of 3/);
 assert.match(repos[SITE].get('docs/index.html').toString(), /assets\/torture-test\/[0-9a-f]{16}\.svg[\s\S]*Short one/);
 assert.match(repos[SITE].get('docs/archive/index.html').toString(), /id="topic-testing"/);
 
@@ -185,6 +189,7 @@ await page.click('#publish');
 await status(/Published/);
 const receipt = JSON.parse(repos[SITE].get('docs/posts/every-ai-decision-about-you-should-come-with-a-receipt.json'));
 assert.equal(receipt.part, 2);
+assert.equal(receipt.tone, 0);
 assert.ok(repos[SITE].has('docs/' + receipt.cover));
 await page.click('#posts button:has-text("Torture Test")');
 await status(/Live article/);
@@ -193,6 +198,7 @@ await page.click('#unpublish');
 await status(/Removed/);
 assert.ok(![...repos[SITE].keys()].some((k) => k.includes('torture')));
 assert.equal(repos[DRAFTS].size, 1);
+assert.match(partOne(), /Part 1 of 2/);
 
 assert.deepEqual(errors, []);
 console.log('all checks passed');

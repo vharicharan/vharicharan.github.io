@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src https://api.github.com; base-uri 'none'">
 <title>Write</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="editor.css">
@@ -63,6 +63,7 @@
         <label>In brief: one point per line (top of article) <textarea id="brief" rows="3"></textarea></label>
         <div class="fields">
           <label>Topic <input id="topic" list="topics"></label>
+          <label>Colour <select id="tone"></select></label>
           <label>Series <input id="series" list="seriess"></label>
           <label>Part <input id="part" type="number" min="1"></label>
         </div>

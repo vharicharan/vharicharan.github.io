@@ -8,7 +8,7 @@ import { Plugin } from '@tiptap/pm/state';
 import DOMPurify from 'dompurify';
 import { makeContent } from './content.js';
 import { makeGitHub } from './github.js';
-import { slugify, esc, sortPosts, publishFiles, indexFiles, renderPost, prettyDate } from './core.js';
+import { slugify, esc, sortPosts, publishFiles, indexFiles, seriesFiles, renderPost, prettyDate, TONES } from './core.js';
 
 const content = makeContent(DOMPurify, DOMParser);
 const $ = (id) => document.getElementById(id);
@@ -206,7 +206,7 @@ const snapshot = () => ({
   title: $('title').value.trim(), subtitle: $('subtitle').value.trim(), date: $('date').value || today(),
   slug: current.slug || slugify($('slug').value || $('title').value), publishedAt: current.publishedAt || null,
   summary: $('summary').value.trim(), brief: $('brief').value.split('\n').map((l) => l.trim()).filter(Boolean),
-  topic: $('topic').value.trim(), series: $('series').value.trim(), part: Number($('part').value) || null, cover,
+  topic: $('topic').value.trim(), series: $('series').value.trim(), part: Number($('part').value) || null, cover, tone: Number($('tone').value),
   html: editor.getHTML(), updatedAt: new Date().toISOString(),
 });
 
@@ -301,6 +301,12 @@ function setCover(src) {
   if (cover) $('cover-preview').src = cover;
   else $('cover-preview').removeAttribute('src');
 }
+$('tone').replaceChildren(...TONES.map((name, i) => new Option(name, String(i))));
+$('tone').onchange = changed;
+$('topic').addEventListener('change', () => {
+  const same = published.find((p) => p.topic && p.topic === $('topic').value.trim());
+  if (same) { $('tone').value = String(same.tone ?? 0); changed(); }
+});
 $('cover-pick').onclick = () => $('cover-file').click();
 $('cover-remove').onclick = () => { setCover(''); changed(); };
 $('cover-file').onchange = async (e) => {
@@ -324,6 +330,8 @@ async function inlineImages(html) {
   }
   return html;
 }
+
+const storedPost = (ref) => async (slug) => JSON.parse((await gh.read(cfg.repo, `docs/posts/${slug}.json`, ref)).text);
 
 async function readLive(slug) {
   const file = await gh.read(cfg.repo, `docs/posts/${slug}.json`, cfg.branch);
@@ -363,6 +371,8 @@ async function openPost(id) {
     $('topic').value = doc.topic || '';
     $('series').value = doc.series || '';
     $('part').value = doc.part || '';
+    const unused = TONES.findIndex((_, i) => !published.some((p) => p.tone === i));
+    $('tone').value = String(doc.tone ?? live?.tone ?? Math.max(0, unused));
     setCover(/^data:image\//.test(doc.cover || '') ? doc.cover : '');
     for (const key of ['topic', 'series']) $(key + 's').replaceChildren(...[...new Set(published.map((p) => p[key]).filter(Boolean))].map((v) => new Option(v)));
     $('slug').value = live ? live.slug : '';
@@ -408,7 +418,7 @@ $('publish').onclick = () => busy('Publishing…', async () => {
   let next;
   await gh.commit(cfg.repo, cfg.branch, `Publish: ${post.title}`, async (head) => {
     const index = await gh.read(cfg.repo, 'docs/posts.json', head);
-    const result = await publishFiles(site, index ? JSON.parse(index.text) : [], post);
+    const result = await publishFiles(site, index ? JSON.parse(index.text) : [], post, storedPost(head));
     next = result.list;
     return result.files;
   });
@@ -430,7 +440,7 @@ $('unpublish').onclick = () => confirm('Take this article off the site? It will 
     const gone = list.find((p) => p.slug === slug);
     const rest = list.filter((p) => p.slug !== slug);
     published = rest;
-    return { [`docs/posts/${slug}.json`]: null, [`docs/p/${slug}/index.html`]: null, ...Object.fromEntries((gone?.assets || []).map((a) => ['docs/' + a, null])), ...indexFiles(site, rest) };
+    return { [`docs/posts/${slug}.json`]: null, [`docs/p/${slug}/index.html`]: null, ...Object.fromEntries((gone?.assets || []).map((a) => ['docs/' + a, null])), ...indexFiles(site, rest), ...(await seriesFiles(site, rest, [gone?.series], slug, storedPost(head))) };
   });
   current = null;
   await openPost(slug);
@@ -450,7 +460,7 @@ $('discard').onclick = () => confirm(current.slug ? 'Throw away your unpublished
 
 $('preview').onclick = () => {
   const post = { ...snapshot(), html: content.clean(editor.getHTML()) };
-  const doc = new DOMParser().parseFromString(renderPost(site, post), 'text/html');
+  const doc = new DOMParser().parseFromString(renderPost(site, post, [...published.filter((p) => p.slug !== post.slug), post]), 'text/html');
   $('preview-title').textContent = post.title || 'Untitled';
   $('preview-body').replaceChildren(document.adoptNode(doc.querySelector('article')));
   $('preview-box').showModal();
@@ -468,7 +478,7 @@ $('settings-box').onclose = () => $('settings-box').returnValue === 'save' && bu
     const index = await gh.read(cfg.repo, 'docs/posts.json', head);
     const list = index ? JSON.parse(index.text) : [];
     const files = { 'docs/site.json': JSON.stringify(next, null, 2) + '\n', ...indexFiles(next, list) };
-    for (const p of list) files[`docs/p/${p.slug}/index.html`] = renderPost(next, JSON.parse((await gh.read(cfg.repo, `docs/posts/${p.slug}.json`, head)).text));
+    for (const p of list) files[`docs/p/${p.slug}/index.html`] = renderPost(next, await storedPost(head)(p.slug), list);
     return files;
   });
   site = next;

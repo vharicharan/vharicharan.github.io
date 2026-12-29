@@ -2,35 +2,37 @@
   {
     "slug": "a-human-reviewed-it-is-easy-to-say-and-hard-to-check",
     "title": "\"A Human Reviewed It\" Is Easy to Say and Hard to Check",
-    "subtitle": "Part 1 of 2. AI safety rules keep asking for a person to check the machine's work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.",
+    "subtitle": "AI safety rules keep asking for a person to check the machine's work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.",
     "summary": "Rules for AI increasingly rely on a person approving what the machine recommends. This article looks at three ways that approval can mean less than it seems: doctors at one insurer who reportedly spent an average of 1.2 seconds on each denial, radiologists who followed a wrong suggestion, and software agents whose actions could change after someone clicked approve. The paperwork looks the same in every case, so the useful question is how the human checked.",
     "topic": "AI accountability",
     "series": "A human reviewed it",
     "part": 1,
-    "cover": "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/e14ec4ec935b7906.svg",
+    "cover": "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/338772e93e4b3cdf.svg",
+    "tone": 0,
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T12:00:00.000Z",
     "updatedAt": "2026-12-29T12:00:00.000Z",
     "minutes": 6,
     "assets": [
-      "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/e14ec4ec935b7906.svg"
+      "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/338772e93e4b3cdf.svg"
     ]
   },
   {
     "slug": "every-ai-decision-about-you-should-come-with-a-receipt",
     "title": "Every AI Decision About You Should Come With a Receipt",
-    "subtitle": "Part 2 of 2. American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn't have to say whether AI drafted it or whether a person read it.",
+    "subtitle": "American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn't have to say whether AI drafted it or whether a person read it.",
     "summary": "From 1 January 2027, many American health insurers must send prior authorization decisions through a new digital channel, with a specific reason for every denial. They won't have to say whether AI drafted the decision or whether a person read the file. This article proposes a five-line receipt covering what the machine did, what the reviewer saw, who they were, when they looked and what they decided. It also answers the strongest objections to the idea.",
     "topic": "AI accountability",
     "series": "A human reviewed it",
     "part": 2,
-    "cover": "assets/every-ai-decision-about-you-should-come-with-a-receipt/9ade5c29f43d7d44.svg",
+    "cover": "assets/every-ai-decision-about-you-should-come-with-a-receipt/0ba22c5d38f48e0e.svg",
+    "tone": 0,
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T11:59:00.000Z",
     "updatedAt": "2026-12-29T11:59:00.000Z",
     "minutes": 7,
     "assets": [
-      "assets/every-ai-decision-about-you-should-come-with-a-receipt/9ade5c29f43d7d44.svg"
+      "assets/every-ai-decision-about-you-should-come-with-a-receipt/0ba22c5d38f48e0e.svg"
     ]
   },
   {
@@ -41,13 +43,14 @@
     "topic": "AI and work",
     "series": "",
     "part": null,
-    "cover": "assets/watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still/1c38c1cb4635ea80.svg",
+    "cover": "assets/watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still/5461a83cb66291b3.svg",
+    "tone": 1,
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T11:58:00.000Z",
     "updatedAt": "2026-12-29T11:58:00.000Z",
     "minutes": 7,
     "assets": [
-      "assets/watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still/1c38c1cb4635ea80.svg"
+      "assets/watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still/5461a83cb66291b3.svg"
     ]
   },
   {
@@ -58,13 +61,14 @@
     "topic": "AI safety",
     "series": "",
     "part": null,
-    "cover": "assets/who-checks-the-room-where-ai-learns-to-hack/5c2400259707d4de.svg",
+    "cover": "assets/who-checks-the-room-where-ai-learns-to-hack/02bd69ae608439af.svg",
+    "tone": 2,
     "date": "2026-12-29",
     "publishedAt": "2026-12-29T11:57:00.000Z",
     "updatedAt": "2026-12-29T11:57:00.000Z",
     "minutes": 8,
     "assets": [
-      "assets/who-checks-the-room-where-ai-learns-to-hack/5c2400259707d4de.svg"
+      "assets/who-checks-the-room-where-ai-learns-to-hack/02bd69ae608439af.svg"
     ]
   }
 ]

@@ -22,7 +22,7 @@ aside { border-right: 1px solid var(--line); padding: 1rem; font-family: system-
 #status.bad { color: var(--accent); font-weight: 600; }
 .actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .spacer { flex: 1; }
-#title, #subtitle { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-family: Charter, Georgia, serif; padding: .5rem 0; }
+#title, #subtitle { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-family: var(--sans); padding: .5rem 0; }
 #title { font-size: 2rem; font-weight: 700; margin-top: 1rem; }
 #subtitle { font-size: 1.2rem; color: var(--muted); }
 .fields { display: flex; gap: 1rem; flex-wrap: wrap; margin: .6rem 0; font: .85rem system-ui, sans-serif; color: var(--muted); }
@@ -34,10 +34,10 @@ aside { border-right: 1px solid var(--line); padding: 1rem; font-family: system-
 textarea { font: .9rem/1.4 system-ui, sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; }
 #summary-count.off { color: var(--accent); font-weight: 600; }
 #part { width: 5rem; }
-#cover-preview { max-width: 15rem; background: #f4f1ec; border-radius: 4px; padding: .5rem; }
+#cover-preview { max-width: 15rem; background: #d8dbe0; border-radius: 4px; padding: .5rem; }
 #toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 0; background: var(--paper); border-bottom: 1px solid var(--line); }
 #toolbar .group { display: flex; gap: 2px; flex-wrap: wrap; }
-.tiptap { min-height: 55vh; outline: none; font-size: 1.125rem; line-height: 1.7; padding-top: .5rem; }
+.tiptap { min-height: 55vh; outline: none; font-size: 1.18rem; line-height: 1.65; padding-top: .5rem; }
 .tiptap img.ProseMirror-selectednode { outline: 3px solid var(--accent); }
 .tiptap .selectedCell { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; width: min(48rem, 94vw); }
@@ -45,3 +45,5 @@ dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--li
 dialog::backdrop { background: rgb(0 0 0 / .5); }
 .dialog-head { display: flex; justify-content: space-between; gap: 1rem; font-family: system-ui, sans-serif; }
 @media (max-width: 760px) { #app { display: block; } aside { border-right: 0; border-bottom: 1px solid var(--line); } }
+#preview-body .band { padding-inline: 1rem; margin-top: 1rem; }
+#setup a, aside a { color: var(--accent); }
