@@ -9,7 +9,7 @@
   "assets": [
     "assets/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/e14ec4ec935b7906.svg"
   ],
-  "summary": "A doctor’s sign-off can take a second, copy the machine, or cover an action that later changed.",
+  "summary": "Rules for AI increasingly rely on a person approving what the machine recommends. This article looks at three ways that approval can mean less than it seems: doctors at one insurer who reportedly spent an average of 1.2 seconds on each denial, radiologists who followed a wrong suggestion, and software agents whose actions could change after someone clicked approve. The paperwork looks the same in every case, so the useful question is how the human checked.",
   "brief": [
     "Laws increasingly require a person to approve AI-assisted decisions.",
     "That approval can be rushed, anchored by the machine’s answer, or detached from what was actually done.",

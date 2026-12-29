@@ -102,6 +102,7 @@ assert.equal(await page.evaluate(() => window.pwned), undefined);
 // Listing fields and header image.
 await page.click('.listing summary');
 await page.fill('#summary', 'Short one');
+assert.match(await page.textContent('#summary-count'), /2 words, too short/);
 await page.fill('#brief', 'First point\nSecond point');
 await page.fill('#topic', 'Testing');
 await page.fill('#series', 'A series');

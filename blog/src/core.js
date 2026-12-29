@@ -61,7 +61,7 @@ export function renderPost(site, post) {
     .replace(/<table/g, '<div class="table-wrap"><table').replace(/<\/table>/g, '</table></div>'));
   const brief = post.brief?.length ? `<section class="brief"><p class="kicker">In brief</p><ul>${post.brief.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></section>` : '';
   return page({
-    site, root: '../../', title: post.title, description: post.summary || post.subtitle || textOf(post.html).trim().slice(0, 160),
+    site, root: '../../', title: post.title, description: post.subtitle || post.summary || textOf(post.html).trim().slice(0, 160),
     canonical: `${site.url}p/${post.slug}/`,
     body: `<article class="article">
 ${kicker(post) ? `<p class="kicker">${kicker(post)}</p>` : ''}

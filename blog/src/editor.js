@@ -288,6 +288,13 @@ async function refreshList() {
   drawList();
 }
 
+function countSummary() {
+  const n = $('summary').value.split(/\s+/).filter(Boolean).length;
+  $('summary-count').textContent = `(${n} ${n === 1 ? 'word' : 'words'}${n && n < 50 ? ', too short' : n > 100 ? ', too long' : ''})`;
+  $('summary-count').className = n && (n < 50 || n > 100) ? 'off' : '';
+}
+$('summary').addEventListener('input', countSummary);
+
 function setCover(src) {
   cover = src || '';
   $('cover-preview').hidden = $('cover-remove').hidden = !cover;
@@ -351,6 +358,7 @@ async function openPost(id) {
     $('subtitle').value = doc.subtitle || '';
     $('date').value = doc.date;
     $('summary').value = doc.summary || '';
+    countSummary();
     $('brief').value = (doc.brief || []).join('\n');
     $('topic').value = doc.topic || '';
     $('series').value = doc.series || '';
