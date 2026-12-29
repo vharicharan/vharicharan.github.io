@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com; base-uri 'none'">
+<title>Write</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+
+<section id="setup" hidden>
+  <h1>Connect your blog</h1>
+  <p>You do this once per browser. The token is a password that lets this page save to your two repositories. It stays in this browser and is only ever sent to GitHub. <strong>Never paste it into a chat, email or document.</strong></p>
+  <ol>
+    <li><a href="https://github.com/new?name=blog-drafts&amp;visibility=private" target="_blank" rel="noopener">Create the private drafts repository</a>. Keep the name <code>blog-drafts</code>, choose <b>Private</b>, press <b>Create repository</b>.</li>
+    <li><a href="https://github.com/settings/personal-access-tokens/new?name=Blog+editor&amp;description=Lets+my+blog+editor+save+articles&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">Open the new token page</a>.
+      <ul>
+        <li>Under <b>Repository access</b> pick <b>Only select repositories</b>, then tick <code>vharicharan.github.io</code> and <code>blog-drafts</code>.</li>
+        <li>Under <b>Permissions</b>, check that <b>Contents</b> says <b>Read and write</b>. Add nothing else.</li>
+        <li>Press <b>Generate token</b> and copy it. GitHub shows it only once.</li>
+      </ul>
+    </li>
+    <li>Paste it below and press <b>Connect</b>.</li>
+  </ol>
+  <form id="setup-form">
+    <label>Access token <input id="token" type="password" required autocomplete="off" placeholder="github_pat_…"></label>
+    <details><summary>Advanced</summary>
+      <label>Site repository <input id="repo" required></label>
+      <label>Branch the site is published from <input id="branch" required></label>
+      <label>Private drafts repository <input id="drafts" required></label>
+    </details>
+    <button class="primary">Connect</button>
+    <p id="setup-error" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <button id="new" class="primary" type="button">New article</button>
+    <ul id="posts"></ul>
+    <p class="side-links"><a href="../" target="_blank">View site</a> <button type="button" id="settings">Site settings</button> <button type="button" id="disconnect">Disconnect</button></p>
+  </aside>
+  <div class="column">
+    <p id="status" role="status"></p>
+    <div id="work" hidden>
+      <div class="actions">
+        <button type="button" id="publish" class="primary">Publish</button>
+        <button type="button" id="preview">Preview</button>
+        <a id="view" target="_blank" rel="noopener" hidden>Open live page</a>
+        <span class="spacer"></span>
+        <button type="button" id="discard">Discard draft</button>
+        <button type="button" id="unpublish" hidden>Unpublish</button>
+      </div>
+      <input id="title" placeholder="Title" aria-label="Title">
+      <input id="subtitle" placeholder="Subtitle (optional)" aria-label="Subtitle">
+      <div class="fields"><label>Date <input type="date" id="date"></label><label>Web address /p/ <input id="slug"></label></div>
+      <div id="toolbar" role="toolbar" aria-label="Formatting"></div>
+      <div id="editor"></div>
+      <input type="file" id="image-file" accept="image/*" multiple hidden>
+      <input type="file" id="md-file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+    </div>
+  </div>
+</div>
+
+<dialog id="preview-box"><div class="dialog-head"><b id="preview-title"></b><button type="button" id="preview-close">Close preview</button></div><div id="preview-body"></div></dialog>
+<dialog id="settings-box"><form method="dialog">
+  <h2>Site settings</h2>
+  <label>Site name <input id="set-title" required></label>
+  <label>Byline <input id="set-author" required></label>
+  <label>Tagline <input id="set-tagline"></label>
+  <button class="primary" value="save">Save</button> <button value="cancel" formnovalidate>Cancel</button>
+</form></dialog>
+
+<script src="editor.js"></script>
+</body>
+</html>

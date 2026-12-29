@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "a-human-reviewed-it-is-easy-to-say-and-hard-to-check",
+    "title": "\"A Human Reviewed It\" Is Easy to Say and Hard to Check",
+    "subtitle": "Part 1 of 2. AI safety rules keep asking for a person to check the machine's work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.",
+    "date": "2026-12-29",
+    "publishedAt": "2026-12-29T12:00:00.000Z",
+    "updatedAt": "2026-12-29T12:00:00.000Z",
+    "minutes": 6,
+    "assets": []
+  },
+  {
+    "slug": "every-ai-decision-about-you-should-come-with-a-receipt",
+    "title": "Every AI Decision About You Should Come With a Receipt",
+    "subtitle": "Part 2 of 2. American health insurers are about to start sending decisions through a new digital channel. It has to carry the reason for a denial. It doesn't have to say whether AI drafted it or whether a person read it.",
+    "date": "2026-12-29",
+    "publishedAt": "2026-12-29T11:59:00.000Z",
+    "updatedAt": "2026-12-29T11:59:00.000Z",
+    "minutes": 7,
+    "assets": []
+  },
+  {
+    "slug": "watch-the-first-jobs-because-the-layoff-numbers-cant-sit-still",
+    "title": "Watch the First Jobs, Because the Layoff Numbers Can't Sit Still",
+    "subtitle": "Employers blamed AI for 38,579 job cuts in May, 1,265 in October and 20,992 in November. The steadier signal is the young person who never got hired.",
+    "date": "2026-12-29",
+    "publishedAt": "2026-12-29T11:58:00.000Z",
+    "updatedAt": "2026-12-29T11:58:00.000Z",
+    "minutes": 7,
+    "assets": []
+  },
+  {
+    "slug": "who-checks-the-room-where-ai-learns-to-hack",
+    "title": "Who Checks the Room Where AI Learns to Hack?",
+    "subtitle": "In 2026, AI models under test reached real companies by accident. Canada has now published good advice on building a safer test room. Following it is voluntary, and it doesn't come with an inspector.",
+    "date": "2026-12-29",
+    "publishedAt": "2026-12-29T11:57:00.000Z",
+    "updatedAt": "2026-12-29T11:57:00.000Z",
+    "minutes": 8,
+    "assets": []
+  }
+]
