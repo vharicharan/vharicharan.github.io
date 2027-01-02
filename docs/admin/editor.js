@@ -259,7 +259,7 @@ Please report this to https://github.com/markedjs/marked.`;if(t){let i="<p>An er
 <link rel="stylesheet" href="${e}assets/site.css">
 </head>
 <body${o?` class="${o}"`:""}>
-<header class="site-head"><div class="w">${l?"":`<a class="site-name" href="${e}">${ce(t.title)}</a>`}<nav><a href="${e}">Writing</a><a href="${e}archive/">Index</a></nav></div></header>
+<header class="site-head"><div class="w">${l?"":`<a class="site-name" href="${e}">${ce(t.title)}</a>`}<nav><a href="${e}">Writing</a><a href="${e}archive/">Index</a>${l?'<a href="/FunWithFonts/">Tamil fonts</a><a href="/no-llm-tells/">No LLM tells</a>':""}</nav></div></header>
 <main>
 ${s}
 </main>

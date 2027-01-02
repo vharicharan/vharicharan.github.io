@@ -29,7 +29,7 @@ const page = ({ site, root, title, description, body, canonical, bodyClass = '',
 <link rel="stylesheet" href="${root}assets/site.css">
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
-<header class="site-head"><div class="w">${home ? '' : `<a class="site-name" href="${root}">${esc(site.title)}</a>`}<nav><a href="${root}">Writing</a><a href="${root}archive/">Index</a></nav></div></header>
+<header class="site-head"><div class="w">${home ? '' : `<a class="site-name" href="${root}">${esc(site.title)}</a>`}<nav><a href="${root}">Writing</a><a href="${root}archive/">Index</a>${home ? '<a href="/FunWithFonts/">Tamil fonts</a><a href="/no-llm-tells/">No LLM tells</a>' : ''}</nav></div></header>
 <main>
 ${body}
 </main>
