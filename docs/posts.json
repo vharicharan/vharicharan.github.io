@@ -1,5 +1,71 @@
 [
   {
+    "slug": "the-computer-said-the-letters-matched-they-looked-horrible",
+    "title": "The Computer Said the Letters Matched. They Looked Horrible",
+    "subtitle": "I wanted to type anything I liked in the lettering of a Tamil film title. It took three attempts, and the cleanest picture was the wrong one to copy.",
+    "summary": "The Tamil title of Mani Ratnam's film Alaipayuthey has nine characters, and I wanted a whole alphabet in the same marker strokes. The first attempt matched the picture exactly and still looked horrible. The second came out with chipped edges. This article explains why the third one worked, how a font can turn \"vanakkam\" (hello) into வணக்கம் as you type, and which letters are still guesses. Claude, an AI, did the drawing, and I sent back what I didn't like.",
+    "topic": "Making things",
+    "series": "Made with Claude",
+    "part": 1,
+    "cover": "assets/the-computer-said-the-letters-matched-they-looked-horrible/aaeec6ee3fdeeddd.svg",
+    "tone": 4,
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T12:02:00.000Z",
+    "updatedAt": "2027-01-02T12:02:00.000Z",
+    "minutes": 4,
+    "assets": [
+      "assets/the-computer-said-the-letters-matched-they-looked-horrible/aaeec6ee3fdeeddd.svg",
+      "assets/the-computer-said-the-letters-matched-they-looked-horrible/47a99a668d49e9b5.webp",
+      "assets/the-computer-said-the-letters-matched-they-looked-horrible/cbc200023ed80924.webp",
+      "assets/the-computer-said-the-letters-matched-they-looked-horrible/ee778bdb1b2a5d54.webp",
+      "assets/the-computer-said-the-letters-matched-they-looked-horrible/0792bb34e46d052d.webp"
+    ]
+  },
+  {
+    "slug": "one-old-film-ad-became-four-tamil-fonts",
+    "title": "One Old Film Ad Became Four Tamil Fonts",
+    "subtitle": "A hand-drawn ad from the 1960s had lettering I wanted to type in. Halfway through, the letters got fat and the computer's scores didn't notice.",
+    "summary": "I saw a 1960s ad for two Tamil films on Twitter and wanted its hand-drawn lettering as a font. The ad had four kinds of lettering, so it became four fonts, called Sathiyam. To test them, we typed the whole ad out again in its own letters. The article also covers why the scores looked fine while the letters grew too thick, and what happens to letter shapes that have changed since. It ends with two more film titles, Karnan and Thiruvilayadal, that had even fewer letters to work from.",
+    "topic": "Making things",
+    "series": "Made with Claude",
+    "part": 2,
+    "cover": "assets/one-old-film-ad-became-four-tamil-fonts/fe8ce96ecf7a4c06.svg",
+    "tone": 4,
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T12:01:00.000Z",
+    "updatedAt": "2027-01-02T12:01:00.000Z",
+    "minutes": 4,
+    "assets": [
+      "assets/one-old-film-ad-became-four-tamil-fonts/fe8ce96ecf7a4c06.svg",
+      "assets/one-old-film-ad-became-four-tamil-fonts/0ab967bbf25b378e.webp",
+      "assets/one-old-film-ad-became-four-tamil-fonts/1569d8c444dd2e45.webp",
+      "assets/one-old-film-ad-became-four-tamil-fonts/13b4d9116ffa3766.webp",
+      "assets/one-old-film-ad-became-four-tamil-fonts/949d7e34cda75ad6.webp",
+      "assets/one-old-film-ad-became-four-tamil-fonts/1849a39305c57155.webp",
+      "assets/one-old-film-ad-became-four-tamil-fonts/1e3af75e0154c1d1.webp"
+    ]
+  },
+  {
+    "slug": "teaching-ai-to-stop-sounding-like-ai",
+    "title": "Teaching AI to Stop Sounding Like AI",
+    "subtitle": "I made free instructions that help Claude, an AI, take the AI habits out of a draft. Its most useful habit is asking for facts it doesn't have.",
+    "summary": "AI writing has habits that are easy to spot, and banning a few words doesn't remove them. This article explains how I made No LLM Tells, a free set of instructions that the AI called Claude reads before it edits a draft. It fixes what a sentence says, deletes it or leaves a note asking for the missing fact, and it isn't allowed to invent details to sound human. There's a LinkedIn post before and after, a list of what the skill can't do, and what happened when it checked the first drafts of this series.",
+    "topic": "Making things",
+    "series": "Made with Claude",
+    "part": 3,
+    "cover": "assets/teaching-ai-to-stop-sounding-like-ai/d3151da52f4ed712.svg",
+    "tone": 4,
+    "date": "2027-01-02",
+    "publishedAt": "2027-01-02T12:00:00.000Z",
+    "updatedAt": "2027-01-02T12:00:00.000Z",
+    "minutes": 3,
+    "assets": [
+      "assets/teaching-ai-to-stop-sounding-like-ai/d3151da52f4ed712.svg",
+      "assets/teaching-ai-to-stop-sounding-like-ai/1a7b50401bb55949.webp",
+      "assets/teaching-ai-to-stop-sounding-like-ai/93e8b43dd856dfe6.webp"
+    ]
+  },
+  {
     "slug": "a-human-reviewed-it-is-easy-to-say-and-hard-to-check",
     "title": "\"A Human Reviewed It\" Is Easy to Say and Hard to Check",
     "subtitle": "AI safety rules keep asking for a person to check the machine's work. Three pieces of evidence show how that check can go wrong while the paperwork still looks fine.",

@@ -13,6 +13,7 @@ const sha = (buf) => createHash('sha1').update(buf).digest('hex');
 const SITE = 'vharicharan/vharicharan.github.io';
 const DRAFTS = 'vharicharan/blog-drafts';
 const repos = { [SITE]: new Map(walk(docs).map((f) => ['docs/' + f.slice(docs.length + 1), readFileSync(f)])), [DRAFTS]: new Map() };
+const published = JSON.parse(repos[SITE].get('docs/posts.json')).length;
 const blobs = new Map(), trees = new Map(), commits = new Map();
 let head = 'c0';
 
@@ -80,7 +81,7 @@ await page.fill('#token', 'github_pat_test');
 if (shots) await page.screenshot({ path: `${shots}/setup.png`, fullPage: true });
 await page.click('#setup-form button');
 await page.waitForSelector('#app:not([hidden])');
-assert.equal(await page.locator('#posts button').count(), 4);
+assert.equal(await page.locator('#posts button').count(), published);
 
 // Paste markdown into an empty article.
 await page.click('#new');
@@ -141,7 +142,7 @@ assert.match(html, /data-size="50"/);
 assert.match(html, /\.\.\/\.\.\/assets\/torture-test\/[0-9a-f]{16}\.webp/);
 assert.match(html, /&lt;!-- kept --&gt;/);
 assert.doesNotMatch(html, /SECRET|onclick|pwned=1/);
-assert.equal(JSON.parse(repos[SITE].get('docs/posts.json')).length, 5);
+assert.equal(JSON.parse(repos[SITE].get('docs/posts.json')).length, published + 1);
 assert.match(html, /In brief[\s\S]*First point/);
 assert.match(html, /<body class="post tone-3">/);
 const partOne = () => repos[SITE].get('docs/p/a-human-reviewed-it-is-easy-to-say-and-hard-to-check/index.html').toString();
